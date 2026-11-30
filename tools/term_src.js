@@ -196,7 +196,7 @@
     help: { d: 'les chapitres (/help 2, /help code…)', f: a => { ach('help'); help(a); } },
     clear: { d: 'nettoyer l’écran', f: () => { out.innerHTML = ''; save(); } },
     exit: { d: 'fermer le terminal', f: () => close() },
-    ls: { d: 'les pages du site', f: () => print(PD ? PD.ls : '<a href="/">index.html</a>   <a href="/wiki/">wiki/</a>   <a href="/Linear/">Linear/</a>   <a href="/archives/">archives/</a>   <a href="/mentions-legales/">mentions-legales/</a>') },
+    ls: { d: 'les pages du site', f: () => print(PD ? PD.ls : '<a href="/">index.html</a>   <a href="/wiki/">wiki/</a>   <a href="/m13/">m13/</a>   <a href="/rp/">rp/</a>   <a href="/Linear/">Linear/</a>   <a href="/archives/">archives/</a>   <a href="/mentions-legales/">mentions-legales/</a>') },
     whoami: { d: 'qui est là ?', f: () => say(PD ? PD.whoami : 'Siroxtag. Créateur indépendant. Pas Inoxtag, hein.') },
     contact: { d: 'me contacter', f: () => print(`<a href="mailto:${MAIL}">${MAIL}</a>`) },
     date: { d: 'la date et l’heure', f: () => say(new Date().toLocaleString('fr-FR', { dateStyle: 'full', timeStyle: 'short' })) },
@@ -231,7 +231,6 @@
     blackout: { d: 'le jeu d’horreur', f: () => print('BLACKOUT · 9 chapitres · 1 à 12 joueurs · <a href="https://blackouthorror.fr/" target="_blank" rel="noopener">blackouthorror.fr</a>\nNe laisse pas la lumière s’éteindre.') },
     linear: { d: 'le dossier RP', f: () => print('<a href="/Linear/">Ouvrir le dossier Linear.</a> (Espace pour avancer)') },
     studio: { d: 'le Studio d’idées de vidéos', f: () => nav('/studio/', 'Ouverture du Studio…') },
-    m13: { d: 'la saga PROJECT-M13', f: () => nav('/m13/', 'Il pleut sur Luynes…') },
     noel: { d: 'le compte à rebours de Noël', f: () => { const d = new Date(), x = new Date(d.getFullYear(), 11, 25), s = Math.floor((x - d) / 1000);
       print('<span class="tm-y">        ★\n       /|\\\n      /*|o\\\n     /o*|*o\\\n    /*o*|o*o\\\n   /o*o*|*o*o\\\n         |</span>');
       say(s > 0 ? `Noël dans ${Math.floor(s / 86400)} j ${Math.floor(s % 86400 / 3600)} h ${Math.floor(s % 3600 / 60)} min.` : (d.getMonth() === 11 && d.getDate() <= 26 ? 'Joyeux Noël !' : 'Noël est passé. Rendez-vous en décembre prochain.'));
@@ -239,6 +238,68 @@
     compte: { d: 'mon compte', f: () => nav('/compte/', 'Direction ton compte…') },
     faq: { d: 'les questions', f: () => { go('#faq'); say('Les réponses sont en bas.', 'm'); } },
     inoxtag: { d: 'la question qui revient', f: () => { ach('inoxtag'); shake(); say('Erreur 404 : Inoxtag introuvable. Tu cherches Siroxtag. Avec un S. Et un R.', 'e'); } }
+  });
+  /* PROJECT-M13 : la saga, branchée sur les vrais chapitres (/api/m13) */
+  const TOMES = [[1, 'La Page 404', 12], [2, 'Les Pages retirées', 13], [3, 'Les Pages ajoutées', 13], [4, 'Les Pages effacées', 13]];
+  const m13 = async () => { const r = await fetch('/api/m13', { credentials: 'same-origin' }); if (!r.ok) throw new Error('La saga ne répond pas.'); return r.json(); };
+  const dFr = iso => new Date(iso).toLocaleString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  const lien = (t, c) => `/m13/lire/?t=${t}&c=${c}`;
+  chap('m13', 'PROJECT-M13', 'la saga : tomes, chapitres, sorties', {
+    m13: { d: 'entrer dans la saga', f: () => nav('/m13/', 'Il pleut sur Luynes…') },
+    tomes: { d: 'les quatre tomes', f: () => say(TOMES.map(([n, t, k]) => `Tome ${n}  ${t.padEnd(20)} ${k} chapitres`).join('\n') + '\n\nUn chapitre chaque jeudi, 7 h. /chapitres 1 pour le détail.') },
+    chapitres: { d: 'les chapitres d’un tome (/chapitres 2)', f: async a => {
+      const n = Math.min(4, Math.max(1, parseInt(a, 10) || 1));
+      say('Ouverture du tome ' + n + '…', 'm');
+      try {
+        const d = await m13(), lus = new Map((d.progress || []).map(p => [p.t + '-' + p.c, p]));
+        const l = d.chapters.filter(c => c.t === n).map(c => {
+          const p = lus.get(c.t + '-' + c.c), mark = p && p.done ? '✓' : p ? '…' : ' ';
+          return c.open ? `${mark} ${String(c.c).padStart(2)}  <a href="${lien(c.t, c.c)}">${esc(c.title)}</a>` : `  ${String(c.c).padStart(2)}  <span class="tm-m">verrouillé · ${esc(dFr(c.date))}</span>`;
+        });
+        print(`<b>Tome ${n} · ${esc(TOMES[n - 1][1])}</b>\n` + l.join('\n') + (d.user ? '' : '\n<span class="tm-m">Connecte-toi (/compte) pour garder ta page.</span>'));
+      } catch (e) { say(e.message, 'e'); }
+    } },
+    prochain: { d: 'le compte à rebours du prochain chapitre', f: async () => {
+      try {
+        const d = await m13();
+        if (!d.next) { say('Tous les chapitres sont sortis. Bonne lecture.'); return; }
+        const s = Math.max(0, Math.floor((Date.parse(d.next) - Date.now()) / 1000));
+        say(`Prochain chapitre : ${dFr(d.next)}\nDans ${Math.floor(s / 86400)} j ${Math.floor(s % 86400 / 3600)} h ${Math.floor(s % 3600 / 60)} min.`);
+      } catch (e) { say(e.message, 'e'); }
+    } },
+    lire: { d: 'reprendre la lecture (/lire 1 3 = tome 1, chapitre 3)', f: async a => {
+      const m = /^(\d)\s+(\d{1,2})$/.exec((a || '').trim());
+      if (m) { nav(lien(+m[1], +m[2]), `Tome ${m[1]}, chapitre ${m[2]}…`); return; }
+      try {
+        const d = await m13(), p = (d.progress || []).filter(x => !x.done).sort((x, y) => y.t - x.t || y.c - x.c)[0];
+        if (p) { nav(lien(p.t, p.c), `Reprise : tome ${p.t}, chapitre ${p.c} (${p.pct} %).`); return; }
+        const lu = (d.progress || []).filter(x => x.done).sort((x, y) => y.t - x.t || y.c - x.c)[0];
+        const suiv = lu ? d.chapters.find(c => c.open && (c.t > lu.t || (c.t === lu.t && c.c > lu.c))) : d.chapters[0];
+        if (suiv) nav(lien(suiv.t, suiv.c), `Tome ${suiv.t}, chapitre ${suiv.c} : ${suiv.title || ''}`);
+        else say('Tu es à jour. Le prochain sort bientôt : /prochain', 'm');
+      } catch (e) { nav(lien(1, 1), 'Chapitre 1 : Miel…'); }
+    } },
+    progression: { d: 'où tu en es dans la saga', f: async () => {
+      try {
+        const d = await m13();
+        if (!d.user) { print('Connecte-toi pour suivre ta lecture : <a href="/compte/">mon compte</a>'); return; }
+        const sortis = d.chapters.filter(c => c.open).length, finis = (d.progress || []).filter(p => p.done).length;
+        const n = 24, k = sortis ? Math.round(finis / sortis * n) : 0;
+        say(`[${'█'.repeat(k)}${'░'.repeat(n - k)}]  ${finis} / ${sortis} chapitres sortis lus  (${d.chapters.length} au total)`);
+      } catch (e) { say(e.message, 'e'); }
+    } },
+    luynes: { d: 'la ville de la saga', f: () => say('Il pleut sur Luynes, de biais, sans conviction.\nDans la vitrine du bar-tabac, une machine que personne n’a jamais vue.\nÀ l’intérieur, des objets flottent dans un gel transparent.', 'm') }
+  });
+
+  /* M13 RP : le serveur GTA RP */
+  const RP_IP = '172.252.236.174:30125';
+  chap('rp', 'M13 RP', 'le serveur GTA RP', {
+    rp: { d: 'la page du serveur', f: () => nav('/rp/', 'Direction la ville…') },
+    jouer: { d: 'lancer M13 RP dans FiveM', f: () => { ach('rp'); say('Connexion à M13 RP…', 'y'); say('Si rien ne s’ouvre : installe FiveM (fivem.net), puis F8 → connect ' + RP_IP, 'm'); location.href = 'fivem://connect/' + RP_IP; } },
+    ip: { d: 'l’adresse du serveur (copiée)', f: () => { say(RP_IP, 'y'); try { navigator.clipboard.writeText(RP_IP).then(() => toast('Adresse copiée'), () => {}); } catch (e) {} } },
+    rejoindre: { d: 'rejoindre en 3 étapes', f: () => print('1. Installe FiveM : <a href="https://fivem.net/" target="_blank" rel="noopener">fivem.net</a> (GTA V sur PC)\n2. Tape /jouer, FiveM se connecte tout seul\n3. Sinon : F8 dans FiveM, puis <b>connect ' + RP_IP + '</b>') },
+    commandes: { d: 'les commandes utiles en jeu', f: () => say('/report [message]   prévenir le staff\n/aide               toutes les commandes\nL                   verrouiller ton véhicule\n/donnercle [id]     prêter ta clé\nE                   entrer dans un bâtiment') },
+    ville: { d: 'à quoi ressemble la ville', f: () => say('48 places. Des bâtiments ajoutés en jeu, des véhicules à toi,\ndes métiers, un staff qui répond. Le tout fait maison, en français.') }
   });
   chap('wiki', PD ? PD.wikiName : 'Siroxtagpédia', 'l’encyclopédie du site', {
     wiki: { d: 'ouvrir l’encyclopédie', f: () => nav(WIKI, 'Ouverture de l’encyclopédie…') },
@@ -278,7 +339,7 @@
     devine: { d: 'deviner un nombre (/devine, puis /devine 50)', f: a => { if (secret === null || !a) { secret = 1 + rnd(100); essais = 0; say('J’ai choisi un nombre entre 1 et 100. Tape /devine suivi de ta proposition.'); if (!a) return; } const n = parseInt(a, 10); if (Number.isNaN(n)) { say('Un nombre, s’il te plaît.', 'e'); return; } essais++; if (n === secret) { say(`Bravo ! C’était ${secret}, trouvé en ${essais} essai${essais > 1 ? 's' : ''}.`); confettis(); ach('devine'); secret = null; } else say(n < secret ? 'Plus grand.' : 'Plus petit.'); } },
     boule: { d: 'la boule magique (/boule question ?)', f: a => say(a ? '🔮 ' + pick(BOULE) : 'Pose une question : /boule vais-je dormir ce soir ?') },
     konami: { d: 'un indice', f: () => say('↑ ↑ ↓ ↓ ← → ← → B A\nAvec le clavier, en dehors du terminal.') },
-    gta: { d: 'le jeu préféré', f: () => say(PD ? PD.gta : 'GTA VI, GTA RP et la ville de Linear. Tout est fictif, rien n’est sérieux.') }
+    gta: { d: 'le jeu préféré', f: () => say(PD ? PD.gta : 'GTA RP, sur mon serveur : M13 RP. Tape /jouer pour venir. Tout est fictif, rien n’est sérieux.') }
   });
   chap('chasse', 'Chasse et succès', 'la chasse au trésor et tes succès', {
     chasse: { d: 'la chasse au trésor : progression et indices', f: () => {
