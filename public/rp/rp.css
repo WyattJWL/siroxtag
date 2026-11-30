@@ -203,3 +203,6 @@ kbd,code{font-family:var(--mono);font-size:.86em;border:1px solid var(--line);bo
   .load{height:auto}
   .load-pin{position:relative;height:auto;padding:120px 0}
 }
+
+/* avec la bannière d’annonce du Studio, le héros garde tout l’écran */
+html.sxb .hero{height:calc(100vh - 40px);height:calc(100svh - 40px)}
