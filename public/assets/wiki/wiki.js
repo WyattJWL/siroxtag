@@ -63,12 +63,18 @@
   if (params.has('hasard') && all.length) { location.replace(location.pathname + all[Math.floor(Math.random() * all.length)].s + '/'); }
   if (q) {
     const cards = $$('.cat .card'), count = $('[data-count]'), none = $('[data-none]');
+    if (none) none.dataset.txt = none.textContent;
     const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
     q.addEventListener('input', () => {
       const v = norm(q.value.trim()); let n = 0;
       cards.forEach(c => { const ok = !v || norm(c.dataset.q).includes(v); c.classList.toggle('hide', !ok); if (ok) n++; });
       $$('.cat').forEach(s => { s.hidden = !$$('.card:not(.hide)', s).length; });
       count.textContent = n; none.hidden = n > 0;
+      // article secret : il n’apparaît qu’avec son nom exact
+      if (v === 'kais' && (window.WIKI_BASE || '/wiki/') === '/wiki/') {
+        none.hidden = false;
+        none.innerHTML = 'Un article secret a été trouvé 🐀 <a href="/wiki/kais/">Lire l’article « Kais » ›</a>';
+      } else if (none.dataset.txt) none.textContent = none.dataset.txt;
     });
     if (params.get('q')) { q.value = params.get('q'); q.dispatchEvent(new Event('input')); setTimeout(() => q.scrollIntoView({ block: 'center' }), 300); }
   }

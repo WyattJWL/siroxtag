@@ -49,6 +49,7 @@ ACH = [
     ['nuit', '🌙', 'Noctambule', 'Visiter le site entre minuit et 5 h.'],
     ['m13', '🌧️', 'Bienvenue à Luynes', 'Entrer dans PROJECT-M13.'],
     ['m13miel', '🐕', 'Miel', 'Finir le premier chapitre de PROJECT-M13.'],
+    ['kais', '🐀', 'Rat de l’argent', 'Trouver l’article secret de la Siroxtagpédia.'],
     ['rp', '🚓', 'Bienvenue en ville', 'Lancer M13 RP depuis le terminal.'],
     ['noel', '🎄', 'Esprit de Noël', 'Ouvrir une case du calendrier de l’Avent.'],
     ['avent', '🎁', 'Calendrier complet', 'Ouvrir les dix cases du calendrier de l’Avent.'],

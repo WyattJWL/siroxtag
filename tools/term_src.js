@@ -387,6 +387,7 @@
     coucou: () => say('Coucou ! Tape /help.'),
     hello: () => say('Salut ! Tape /help si t’es perdu.'),
     siroxtag: () => say('Oui ? C’est moi. Enfin, lui. Bref.'),
+    kais: () => { say('🐀 Accès au dossier secret… QI détecté : −550. Portefeuille : verrouillé.', 'y'); nav('/wiki/kais/'); },
     inoxtag: () => { ach('inoxtag'); shake(); say('Siroxtag. Avec un S. Et un R.', 'e'); },
     ...(PD ? PD.hidden(helpers) : {})
   };

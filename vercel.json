@@ -46,7 +46,7 @@
       ]
     },
     {
-      "source": "/(noir|tresor)/(.*)",
+      "source": "/(noir|tresor|wiki/kais)/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
