@@ -1,33 +1,33 @@
 // PROJECT-M13 : chapitres + salles privées Tome 0.
 // GET            : liste des chapitres + progression
-// GET ?t=1&c=1   : texte d’un chapitre (compte requis)
-// GET ?room=ID   : état d’une salle privée
+// GET ?t=1&c=1   : texte d'un chapitre (compte requis)
+// GET ?room=ID   : état d'une salle privée
 // POST {t,c,pct,done}          : progression chapitre
-// POST {action:’create’|...}   : actions salle privée
-import { readFileSync } from ‘node:fs’;
-import { createDecipheriv, randomBytes } from ‘node:crypto’;
-import { handle, readBody, send, q, HttpError, currentUser, requireUser, limit } from ‘./_lib/core.js’;
+// POST {action:'create'|...}   : actions salle privée
+import { readFileSync } from 'node:fs';
+import { createDecipheriv, randomBytes } from 'node:crypto';
+import { handle, readBody, send, q, HttpError, currentUser, requireUser, limit } from './_lib/core.js';
 
 /* ===================== SALLES PRIVÉES ===================== */
-const ROOM_CHARS = ‘ABCDEFGHJKLMNPQRSTUVWXYZ23456789’;
-const roomUid = (n = 6) => Array.from(randomBytes(n), b => ROOM_CHARS[b % ROOM_CHARS.length]).join(‘’);
-const clip = (s, n) => String(s ?? ‘’).replace(/[\u0000-\u001F<>]/g, ‘’).trim().slice(0, n);
+const ROOM_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+const roomUid = (n = 6) => Array.from(randomBytes(n), b => ROOM_CHARS[b % ROOM_CHARS.length]).join('');
+const clip = (s, n) => String(s ?? '').replace(/[\u0000-\u001F<>]/g, '').trim().slice(0, n);
 
 async function getRoom(id) {
   const { rows } = await q(`select id, launched, launched_at, expires_at from m13_rooms where id = $1`, [id]);
-  if (!rows.length) throw new HttpError(404, ‘Salle introuvable.’);
-  if (new Date(rows[0].expires_at) < new Date()) throw new HttpError(410, ‘Salle expirée.’);
+  if (!rows.length) throw new HttpError(404, 'Salle introuvable.');
+  if (new Date(rows[0].expires_at) < new Date()) throw new HttpError(410, 'Salle expirée.');
   return rows[0];
 }
 
 async function handleRoom(req, res) {
-  const url = new URL(req.url, ‘http://x’);
-  if (req.method === ‘GET’) {
-    const id = (url.searchParams.get(‘room’) || ‘’).toUpperCase();
-    if (!id) throw new HttpError(400, ‘room manquant.’);
+  const url = new URL(req.url, 'http://x');
+  if (req.method === 'GET') {
+    const id = (url.searchParams.get('room') || '').toUpperCase();
+    if (!id) throw new HttpError(400, 'room manquant.');
     const room = await getRoom(id);
     const { rows: members } = await q(
-      `select id, prenom, banned, last_ping > now() - interval ‘20 seconds’ as online
+      `select id, prenom, banned, last_ping > now() - interval '20 seconds' as online
        from m13_room_members where room_id = $1 order by joined_at`, [room.id]);
     return send(res, 200, {
       id: room.id, launched: room.launched, launched_at: room.launched_at,
@@ -36,78 +36,78 @@ async function handleRoom(req, res) {
     });
   }
   const body = await readBody(req);
-  if (body.action === ‘create’) {
+  if (body.action === 'create') {
     const u = await requireUser(req);
-    if (u.role !== ‘owner’) throw new HttpError(403, ‘Réservé au compte officiel.’);
+    if (u.role !== 'owner') throw new HttpError(403, 'Réservé au compte officiel.');
     await q(`delete from m13_rooms where expires_at < now()`);
     let id, tries = 0;
-    do { id = roomUid(6); tries++; } while (tries < 10 && (await q(‘select 1 from m13_rooms where id=$1’, [id])).rows.length);
+    do { id = roomUid(6); tries++; } while (tries < 10 && (await q('select 1 from m13_rooms where id=$1', [id])).rows.length);
     await q(`insert into m13_rooms (id) values ($1)`, [id]);
     return send(res, 201, { id });
   }
-  if (body.action === ‘join’) {
+  if (body.action === 'join') {
     const id = clip(body.room, 10).toUpperCase();
     const prenom = clip(body.prenom, 40);
-    if (!prenom) throw new HttpError(400, ‘Prénom requis.’);
+    if (!prenom) throw new HttpError(400, 'Prénom requis.');
     const room = await getRoom(id);
-    if (room.launched) throw new HttpError(409, ‘Déjà lancé.’);
+    if (room.launched) throw new HttpError(409, 'Déjà lancé.');
     const { rows: cnt } = await q(`select count(*)::int as n from m13_room_members where room_id=$1 and not banned`, [id]);
-    if (cnt[0].n >= 50) throw new HttpError(429, ‘Salle pleine.’);
-    const token = randomBytes(24).toString(‘hex’);
+    if (cnt[0].n >= 50) throw new HttpError(429, 'Salle pleine.');
+    const token = randomBytes(24).toString('hex');
     const { rows } = await q(`insert into m13_room_members (room_id, prenom, token) values ($1,$2,$3) returning id`, [id, prenom, token]);
     return send(res, 201, { member_id: rows[0].id, token });
   }
-  if (body.action === ‘ping’) {
+  if (body.action === 'ping') {
     const id = clip(body.room, 10).toUpperCase();
     const token = clip(body.token, 60);
     const { rows } = await q(`update m13_room_members set last_ping = now() where room_id=$1 and token=$2 and not banned returning banned`, [id, token]);
     if (!rows.length) {
       const { rows: b } = await q(`select banned from m13_room_members where token=$1`, [token]);
       if (b.length && b[0].banned) return send(res, 200, { banned: true });
-      throw new HttpError(404, ‘Membre introuvable.’);
+      throw new HttpError(404, 'Membre introuvable.');
     }
     const room = await getRoom(id);
     return send(res, 200, { banned: false, launched: room.launched, launched_at: room.launched_at });
   }
-  if (body.action === ‘launch’) {
+  if (body.action === 'launch') {
     const u = await requireUser(req);
-    if (u.role !== ‘owner’) throw new HttpError(403, ‘Réservé au compte officiel.’);
+    if (u.role !== 'owner') throw new HttpError(403, 'Réservé au compte officiel.');
     const id = clip(body.room, 10).toUpperCase();
     await getRoom(id);
     await q(`update m13_rooms set launched=true, launched_at=now() where id=$1`, [id]);
     return send(res, 200, { ok: true });
   }
-  if (body.action === ‘ban’) {
+  if (body.action === 'ban') {
     const u = await requireUser(req);
-    if (u.role !== ‘owner’) throw new HttpError(403, ‘Réservé au compte officiel.’);
+    if (u.role !== 'owner') throw new HttpError(403, 'Réservé au compte officiel.');
     const id = clip(body.room, 10).toUpperCase();
     const member_id = Number(body.member_id);
-    if (!Number.isInteger(member_id)) throw new HttpError(400, ‘ID invalide.’);
+    if (!Number.isInteger(member_id)) throw new HttpError(400, 'ID invalide.');
     await getRoom(id);
     await q(`update m13_room_members set banned=true where id=$1 and room_id=$2`, [member_id, id]);
     return send(res, 200, { ok: true });
   }
-  if (body.action === ‘unlock_all’) {
+  if (body.action === 'unlock_all') {
     const u = await requireUser(req);
-    if (u.role !== ‘owner’) throw new HttpError(403, ‘Réservé au compte officiel.’);
-    await q(`insert into m13_config (key, value) values (‘tome0_global_unlock’, ‘true’)
-             on conflict (key) do update set value=’true’, set_at=now()`);
+    if (u.role !== 'owner') throw new HttpError(403, 'Réservé au compte officiel.');
+    await q(`insert into m13_config (key, value) values ('tome0_global_unlock', 'true')
+             on conflict (key) do update set value='true', set_at=now()`);
     return send(res, 200, { ok: true });
   }
-  if (body.action === ‘lock_all’) {
+  if (body.action === 'lock_all') {
     const u = await requireUser(req);
-    if (u.role !== ‘owner’) throw new HttpError(403, ‘Réservé au compte officiel.’);
-    await q(`delete from m13_config where key=’tome0_global_unlock’`);
+    if (u.role !== 'owner') throw new HttpError(403, 'Réservé au compte officiel.');
+    await q(`delete from m13_config where key='tome0_global_unlock'`);
     return send(res, 200, { ok: true });
   }
-  throw new HttpError(400, ‘Action inconnue.’);
+  throw new HttpError(400, 'Action inconnue.');
 }
 
 let BOOK;
 const book = () => (BOOK ||= JSON.parse(readFileSync(new URL('../content/m13/book.json', import.meta.url), 'utf8')));
 // premier chapitre : jeudi 26 novembre 2026, 7 h (heure de Paris), puis un chapitre par semaine
 const WEEK = 7 * 86400e3;
-// dates de sortie : date de départ (réglée dans l’admin, sinon M13_START) + une semaine par chapitre, sauf date précise choisie dans l’admin
+// dates de sortie : date de départ (réglée dans l'admin, sinon M13_START) + une semaine par chapitre, sauf date précise choisie dans l'admin
 async function schedule() {
   const [st, ov] = await Promise.all([q("select value from site_settings where key = 'm13_start'"), q('select tome, chap, release_at from m13_schedule')]);
   const start = Date.parse(st.rows[0]?.value || process.env.M13_START || '2026-11-26T06:00:00Z');
@@ -118,7 +118,7 @@ const isOwner = u => !!u && u.role === 'owner';
 
 function decrypt(blob) {
   const key = Buffer.from(process.env.M13_KEY || '', 'base64url');
-  if (key.length !== 32) throw new HttpError(503, 'La saga n’est pas encore configurée.');
+  if (key.length !== 32) throw new HttpError(503, "La saga n'est pas encore configurée.");
   const [iv, tag, e] = String(blob).split('.').map(x => Buffer.from(x, 'base64url'));
   const d = createDecipheriv('aes-256-gcm', key, iv); d.setAuthTag(tag);
   return JSON.parse(Buffer.concat([d.update(e), d.final()]).toString('utf8'));
@@ -152,8 +152,8 @@ export default handle(['GET', 'POST'], async (req, res) => {
   }
   const i = B.meta.findIndex(m => m.t === t && m.c === c);
   if (i < 0) throw new HttpError(404, 'Chapitre inconnu.');
-  if (!u) throw new HttpError(401, 'Connecte-toi avec ton compte Siroxtag pour lire PROJECT-M13. C’est gratuit.');
-  if (!list[i].open) throw new HttpError(403, 'Ce chapitre n’est pas encore sorti.');
+  if (!u) throw new HttpError(401, "Connecte-toi avec ton compte Siroxtag pour lire PROJECT-M13. C'est gratuit.");
+  if (!list[i].open) throw new HttpError(403, "Ce chapitre n'est pas encore sorti.");
   const p = (await q('select pct, done from m13_progress where user_id = $1 and tome = $2 and chap = $3', [u.id, t, c])).rows[0] || null;
   send(res, 200, { t, c, title: B.meta[i].title, paras: decrypt(B.data[t + '-' + c]), progress: p,
     prev: i > 0 ? { t: B.meta[i - 1].t, c: B.meta[i - 1].c } : null,

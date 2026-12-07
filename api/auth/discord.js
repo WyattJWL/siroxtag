@@ -1,5 +1,5 @@
 // Connexion avec Discord (OAuth2). Étape 1 : /api/auth/discord?next=/compte/  Étape 2 : /api/auth/discord?code=…&state=…
-// On ne demande que l’identifiant et le pseudo Discord (scope « identify ») : ni e-mail, ni serveurs.
+// On ne demande que l'identifiant et le pseudo Discord (scope « identify ») : ni e-mail, ni serveurs.
 import { randomBytes } from 'node:crypto';
 import { handle, q, HttpError, cookies, startSession, limit, clientIp, freePseudo } from '../_lib/core.js';
 
@@ -12,7 +12,7 @@ const go = (res, url, cookie) => { res.statusCode = 302; if (cookie) res.setHead
 export default handle(['GET'], async (req, res) => {
   const url = new URL(req.url, site());
   const { CLIENT_ID = process.env.DISCORD_CLIENT_ID, SECRET = process.env.DISCORD_CLIENT_SECRET } = {};
-  if (!CLIENT_ID || !SECRET) throw new HttpError(503, 'La connexion Discord n’est pas encore configurée.');
+  if (!CLIENT_ID || !SECRET) throw new HttpError(503, "La connexion Discord n'est pas encore configurée.");
   const code = url.searchParams.get('code');
   if (!code) {
     if (url.searchParams.get('error')) return go(res, '/compte/?erreur=discord');

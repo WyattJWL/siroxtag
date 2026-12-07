@@ -1,7 +1,7 @@
 // Coin jeux : meilleurs scores et classements. Seul le pseudo apparaît dans les classements.
 import { handle, readBody, send, q, HttpError, requireUser, currentUser, limit } from './_lib/core.js';
 
-// jeux acceptés et score maximum plausible (au-delà, c’est de la triche)
+// jeux acceptés et score maximum plausible (au-delà, c'est de la triche)
 const GAMES = { bugs: 400, snake: 2000, frappe: 300, quiz: 50 };
 
 export default handle(['GET', 'POST'], async (req, res) => {

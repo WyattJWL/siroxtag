@@ -7,7 +7,7 @@ const scrypt = promisify(_scrypt);
 /* ---------- base de données ---------- */
 import { readFileSync } from 'node:fs';
 let pool, ready;
-// crée les tables au premier appel si elles n’existent pas (le script est idempotent)
+// crée les tables au premier appel si elles n'existent pas (le script est idempotent)
 const ensureSchema = () => ready ||= pool.query(readFileSync(new URL('../../db/schema.sql', import.meta.url), 'utf8')).catch(e => { ready = null; throw e; });
 export const q = async (text, params) => {
   if (!pool) init();
@@ -62,7 +62,7 @@ function checkOrigin(req) {
   if (!o || !origins().includes(o) || req.headers['x-sx'] !== '1') throw new HttpError(403, 'Requête refusée.');
 }
 
-/* ---------- limites d’essais ---------- */
+/* ---------- limites d'essais ---------- */
 export const clientIp = req => String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || '?').split(',')[0].trim();
 export async function limit(key, max, seconds) {
   const { rows } = await q(
@@ -71,7 +71,7 @@ export async function limit(key, max, seconds) {
        hits = case when rate_limits.reset_at < now() then 1 else rate_limits.hits + 1 end,
        reset_at = case when rate_limits.reset_at < now() then now() + make_interval(secs => $2) else rate_limits.reset_at end
      returning hits`, [key, seconds]);
-  if (rows[0].hits > max) throw new HttpError(429, 'Trop d’essais. Attends quelques minutes.');
+  if (rows[0].hits > max) throw new HttpError(429, "Trop d'essais. Attends quelques minutes.");
 }
 
 /* ---------- mots de passe (scrypt) ---------- */
@@ -117,7 +117,7 @@ export async function currentUser(req) {
   q('update users set last_seen = now() where id = $1', [rows[0].id]).catch(() => {});
   return rows[0];
 }
-export async function requireUser(req) { const u = await currentUser(req); if (!u) throw new HttpError(401, 'Connecte-toi d’abord.'); return u; }
+export async function requireUser(req) { const u = await currentUser(req); if (!u) throw new HttpError(401, "Connecte-toi d'abord."); return u; }
 export const publicUser = u => ({ pseudo: u.pseudo, methods: [u.has_password || u.pass_hash ? 'email' : null, u.discord_id ? 'discord' : null].filter(Boolean), since: u.created_at, owner: u.role === 'owner', verified: !!u.verified });
 
 /* ---------- validation ---------- */

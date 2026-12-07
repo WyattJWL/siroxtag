@@ -1,4 +1,4 @@
-// Studio d’idées : le tableau des idées de vidéos de chaque membre.
+// Studio d'idées : le tableau des idées de vidéos de chaque membre.
 import { handle, readBody, send, q, HttpError, requireUser } from './_lib/core.js';
 
 const COLS = "id, title, body, hook, tag, caption, status, to_char(planned_on, 'YYYY-MM-DD') as planned_on, video_id, created_at, updated_at";

@@ -1,4 +1,4 @@
-// Outils TikTok : chiffrement des jetons, appels à l’API officielle (Login Kit + Display API), synchronisation.
+// Outils TikTok : chiffrement des jetons, appels à l'API officielle (Login Kit + Display API), synchronisation.
 // Doc : https://developers.tiktok.com/doc/login-kit-web et https://developers.tiktok.com/doc/display-api-overview
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from 'node:crypto';
 import { q, HttpError } from './core.js';
@@ -8,7 +8,7 @@ export const site = () => (process.env.SITE_URL || 'https://www.siroxtag.fr').re
 export const redirectUri = () => site() + '/api/auth/tiktok';
 export const conf = () => {
   const key = process.env.TIKTOK_CLIENT_KEY, secret = process.env.TIKTOK_CLIENT_SECRET;
-  if (!key || !secret) throw new HttpError(503, 'La liaison TikTok n’est pas encore configurée.');
+  if (!key || !secret) throw new HttpError(503, "La liaison TikTok n'est pas encore configurée.");
   return { key, secret };
 };
 
@@ -54,10 +54,10 @@ async function call(token, path, init = {}) {
 const num = v => (Number.isFinite(+v) && +v >= 0 ? Math.floor(+v) : 0);
 const str = (v, n) => String(v ?? '').slice(0, n);
 
-/* récupère le profil et jusqu’à 100 vidéos, enregistre tout, et garde une photo du jour */
+/* récupère le profil et jusqu'à 100 vidéos, enregistre tout, et garde une photo du jour */
 export async function sync(userId) {
   const token = await accessToken(userId);
-  // is_verified et username demandent l’autorisation user.info.profile : sans elle, on se contente du reste
+  // is_verified et username demandent l'autorisation user.info.profile : sans elle, on se contente du reste
   const base = 'open_id,display_name,avatar_url,follower_count,likes_count,video_count';
   const { user = {} } = await call(token, '/user/info/?fields=' + base + ',is_verified,username').catch(() => call(token, '/user/info/?fields=' + base));
   const fields = 'id,title,video_description,create_time,cover_image_url,share_url,duration,view_count,like_count,comment_count,share_count';
