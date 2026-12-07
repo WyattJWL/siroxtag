@@ -121,13 +121,32 @@ function decryptT0(blob) {
 async function handleT0(req, res) {
   const url = new URL(req.url, 'http://x');
   const B0 = book0();
+
+  if (req.method === 'POST') {
+    const u = await requireUser(req);
+    const body = await readBody(req);
+    const c = Number(body.c);
+    if (!B0.meta.some(m => m.c === c)) throw new HttpError(400, 'Chapitre inconnu.');
+    const pct = Math.max(0, Math.min(100, Math.round(Number(body.pct) || 0)));
+    await q(`insert into m13_progress_t0 (user_id, chap, pct, done) values ($1,$2,$3,$4)
+             on conflict (user_id, chap) do update set pct = greatest(m13_progress_t0.pct, excluded.pct), done = m13_progress_t0.done or excluded.done, updated_at = now()`,
+      [u.id, c, pct, body.done === true]);
+    return send(res, 200, { ok: true });
+  }
+
+  const u = await currentUser(req);
+  const prog = u ? (await q('select chap as c, pct, done from m13_progress_t0 where user_id=$1', [u.id])).rows : [];
+  const progMap = Object.fromEntries(prog.map(p => [p.c, p]));
   const c = Number(url.searchParams.get('c'));
-  if (!c) return send(res, 200, { chapters: B0.meta.map(m => ({ c: m.c, title: m.title, words: m.words })) });
+  if (!c) return send(res, 200, {
+    user: !!u,
+    chapters: B0.meta.map(m => ({ c: m.c, title: m.title, words: m.words, pct: progMap[m.c]?.pct || 0, done: !!progMap[m.c]?.done }))
+  });
   const i = B0.meta.findIndex(m => m.c === c);
   if (i < 0) throw new HttpError(404, 'Chapitre inconnu.');
   const paras = decryptT0(B0.data['0-' + c]);
   return send(res, 200, {
-    c, title: B0.meta[i].title, paras,
+    c, title: B0.meta[i].title, paras, progress: progMap[c] || null,
     prev: i > 0 ? { c: B0.meta[i - 1].c, title: B0.meta[i - 1].title } : null,
     next: i + 1 < B0.meta.length ? { c: B0.meta[i + 1].c, title: B0.meta[i + 1].title } : null
   });

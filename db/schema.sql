@@ -112,6 +112,16 @@ create table if not exists m13_progress (
   primary key (user_id, tome, chap)
 );
 
+-- PROJECT-M13 : progression dans le Tome 0 (17 chapitres, hors numérotation 1-4)
+create table if not exists m13_progress_t0 (
+  user_id    uuid not null references users(id) on delete cascade,
+  chap       integer not null check (chap between 1 and 17),
+  pct        integer not null default 0 check (pct between 0 and 100),
+  done       boolean not null default false,
+  updated_at timestamptz not null default now(),
+  primary key (user_id, chap)
+);
+
 -- Admin : bannières du site, réglages, dates de sortie précises de PROJECT-M13
 create table if not exists site_banners (
   id         bigserial primary key,
