@@ -132,3 +132,22 @@ create table if not exists m13_schedule (
   release_at timestamptz not null,
   primary key (tome, chap)
 );
+
+-- Tome 0 : salles privées pour l'accès anticipé admin
+create table if not exists m13_rooms (
+  id          text primary key,
+  created_at  timestamptz not null default now(),
+  expires_at  timestamptz not null default (now() + interval '24 hours'),
+  launched    boolean not null default false,
+  launched_at timestamptz
+);
+create table if not exists m13_room_members (
+  id          bigserial primary key,
+  room_id     text not null references m13_rooms(id) on delete cascade,
+  prenom      text not null check (char_length(prenom) between 1 and 40),
+  token       text not null unique,
+  joined_at   timestamptz not null default now(),
+  last_ping   timestamptz not null default now(),
+  banned      boolean not null default false
+);
+create index if not exists room_members_room on m13_room_members (room_id);

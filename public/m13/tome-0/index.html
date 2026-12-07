@@ -33,31 +33,19 @@
 .seal-date{font:400 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:30px}
 .seal-date span{color:var(--clin2)}
 .seal-hint{max-width:420px;font:400 clamp(15px,1.4vw,17px)/1.65 var(--it);font-style:italic;color:var(--mut);border-left:2px solid rgba(169,199,216,.22);padding-left:18px;margin:0}
-.unlocked .seal-lock{border-color:rgba(169,199,216,.5);background:rgba(169,199,216,.08)}
 @media(max-width:600px){.countdown{gap:14px}.seal-lock{padding:16px 18px;gap:12px}}
 
 /* ——— BOUTON ADMIN ——— */
-#admin-egg-btn{
-  position:fixed;bottom:28px;right:28px;z-index:200;
-  font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
-  color:var(--clin2);background:transparent;border:1px solid rgba(169,199,216,.3);
-  padding:10px 16px;cursor:pointer;opacity:0;transition:opacity .6s ease;
-}
+#admin-egg-btn{position:fixed;bottom:28px;right:28px;z-index:200;font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--clin2);background:transparent;border:1px solid rgba(169,199,216,.3);padding:10px 16px;cursor:pointer;opacity:0;transition:opacity .6s ease}
 #admin-egg-btn.show{opacity:1}
 #admin-egg-btn:hover{background:rgba(169,199,216,.08);border-color:rgba(169,199,216,.6)}
 
 /* ——— OVERLAY DIALOGUE ——— */
-#egg-overlay{
-  position:fixed;inset:0;z-index:300;
-  background:#0D1013;
-  display:flex;flex-direction:column;justify-content:center;align-items:center;
-  padding:var(--pad);
-  opacity:0;pointer-events:none;transition:opacity .5s ease;
-}
+#egg-overlay{position:fixed;inset:0;z-index:300;background:#0D1013;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:var(--pad);opacity:0;pointer-events:none;transition:opacity .5s ease}
 #egg-overlay.on{opacity:1;pointer-events:auto}
-.egg-step{display:none;flex-direction:column;align-items:center;gap:32px;text-align:center;max-width:600px}
+.egg-step{display:none;flex-direction:column;align-items:center;gap:32px;text-align:center;max-width:620px;width:100%}
 .egg-step.active{display:flex}
-.egg-q{font:800 clamp(32px,5vw,72px)/.9 var(--sans);font-stretch:80%;letter-spacing:-.04em;color:var(--fg)}
+.egg-q{font:800 clamp(28px,5vw,66px)/.9 var(--sans);font-stretch:80%;letter-spacing:-.04em;color:var(--fg)}
 .egg-q .dash{color:var(--clin2)}
 .egg-row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
 .egg-btn{height:52px;padding:0 28px;border:1px solid var(--fg);background:transparent;color:var(--fg);font:500 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .3s var(--ease);position:relative;overflow:hidden}
@@ -66,83 +54,103 @@
 .egg-btn.clin{border-color:var(--clin2);color:var(--clin2)}
 .egg-btn.clin::before{background:var(--clin2)}
 .egg-btn.clin:hover{color:var(--bg)}
+.egg-btn:disabled{opacity:.4;cursor:not-allowed}
 .egg-note{font:400 13px/1.5 var(--mono);letter-spacing:.12em;color:var(--mut)}
 
+/* ——— PANNEAU SALLE PRIVÉE (step-room) ——— */
+.room-panel{display:flex;flex-direction:column;gap:20px;width:100%;max-width:560px}
+.room-panel-title{font:400 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--clin2);margin:0}
+.room-link-box{display:flex;align-items:center;gap:0;border:1px solid rgba(169,199,216,.3);overflow:hidden}
+.room-link-url{flex:1;font:400 12px/1 var(--mono);color:var(--fg);padding:12px 14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(169,199,216,.04);text-decoration:none}
+.room-copy-btn{font:500 11px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;color:var(--clin2);background:transparent;border:0;border-left:1px solid rgba(169,199,216,.3);padding:12px 16px;cursor:pointer;white-space:nowrap}
+.room-copy-btn:hover{background:rgba(169,199,216,.08)}
+.room-members-header{display:flex;align-items:baseline;gap:10px}
+.room-members-label{font:400 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.room-online-pill{font:600 12px/1 var(--mono);color:var(--clin2);background:rgba(169,199,216,.1);padding:3px 8px;border-radius:2px}
+#room-member-list{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow-y:auto;min-height:40px}
+#room-member-list:empty::after{content:"En attente du premier invité…";font:400 12px/1 var(--mono);color:var(--mut);padding:12px 0}
+.room-member-row{display:flex;align-items:center;gap:10px;padding:8px 12px;background:rgba(169,199,216,.03);border:1px solid rgba(169,199,216,.1)}
+.room-dot{width:7px;height:7px;border-radius:50%;background:rgba(169,199,216,.2);flex-shrink:0}
+.room-dot.on{background:#4CAF50;box-shadow:0 0 6px rgba(76,175,80,.5)}
+.room-member-name{flex:1;font:400 14px/1 var(--sans);color:var(--fg)}
+.room-ban-btn{font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:rgba(138,75,46,.8);background:transparent;border:1px solid rgba(138,75,46,.3);padding:5px 10px;cursor:pointer}
+.room-ban-btn:hover{background:rgba(138,75,46,.12);color:var(--rust)}
+.room-launch-btn{height:60px;border:1px solid var(--clin2);background:transparent;color:var(--clin2);font:600 13px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;cursor:pointer;position:relative;overflow:hidden;transition:all .4s var(--ease)}
+.room-launch-btn::before{content:"";position:absolute;inset:0;background:var(--clin2);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--ease);z-index:-1}
+.room-launch-btn:hover{color:#0D1013}.room-launch-btn:hover::before{transform:scaleY(1)}
+
+/* ——— GUEST OVERLAY ——— */
+#guest-overlay{position:fixed;inset:0;z-index:300;background:#0D1013;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:var(--pad);opacity:0;pointer-events:none;transition:opacity .5s ease}
+#guest-overlay.on{opacity:1;pointer-events:auto}
+#guest-join,#guest-waiting,#guest-banned{display:flex;flex-direction:column;align-items:center;gap:28px;text-align:center;max-width:480px;width:100%}
+#guest-waiting,#guest-banned{display:none}
+.guest-prenom-label{font:400 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--clin2)}
+#guest-prenom-input{background:transparent;border:1px solid rgba(169,199,216,.35);color:var(--fg);font:400 20px/1 var(--sans);padding:14px 18px;width:100%;max-width:320px;text-align:center;outline:none}
+#guest-prenom-input:focus{border-color:rgba(169,199,216,.7)}
+#guest-prenom-input::placeholder{color:rgba(231,227,218,.2)}
+.guest-submit-btn{height:52px;padding:0 32px;border:1px solid var(--clin2);background:transparent;color:var(--clin2);font:500 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .3s}
+.guest-submit-btn:hover{background:rgba(169,199,216,.1)}
+.guest-submit-btn:disabled{opacity:.4;cursor:not-allowed}
+#guest-error{font:400 12px/1 var(--mono);color:rgba(138,75,46,.8);min-height:16px}
+.waiting-prenom{font:800 clamp(32px,6vw,80px)/.9 var(--sans);font-stretch:78%;letter-spacing:-.04em;color:var(--fg)}
+.waiting-status{font:400 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.waiting-count-line{font:400 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:rgba(169,199,216,.5)}
+.waiting-dots{display:flex;gap:8px;align-items:center;justify-content:center}
+.waiting-dot{width:5px;height:5px;border-radius:50%;background:var(--clin2);opacity:.2;animation:dot-pulse 1.4s ease infinite}
+.waiting-dot:nth-child(2){animation-delay:.2s}
+.waiting-dot:nth-child(3){animation-delay:.4s}
+@keyframes dot-pulse{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:.8;transform:scale(1.4)}}
+.banned-msg{font:400 clamp(18px,3vw,28px)/1.4 var(--it);font-style:italic;color:var(--mut)}
+.banned-title{font:800 clamp(28px,5vw,60px)/.9 var(--sans);font-stretch:80%;color:rgba(138,75,46,.7)}
+
 /* ——— CHAOS ——— */
-#chaos{
-  position:fixed;inset:0;z-index:400;
-  background:#0D1013;overflow:hidden;
-  display:none;
-}
+#chaos{position:fixed;inset:0;z-index:400;background:#0D1013;overflow:hidden;display:none}
 #chaos.on{display:block}
-.chaos-num{
-  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  font:800 clamp(140px,30vw,320px)/1 var(--sans);font-stretch:78%;letter-spacing:-.06em;
-  color:rgba(216,233,242,.06);font-variant-numeric:tabular-nums;
-  pointer-events:none;user-select:none;transition:color .3s;
-}
+.chaos-num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:800 clamp(140px,30vw,320px)/1 var(--sans);font-stretch:78%;letter-spacing:-.06em;color:rgba(216,233,242,.06);font-variant-numeric:tabular-nums;pointer-events:none;user-select:none;transition:color .3s}
 .chaos-num.red{color:rgba(138,75,46,.2)}
-/* le bus */
-.chaos-bus{
-  position:absolute;bottom:18%;left:-320px;
-  width:280px;
-  animation:bus-ride 8s cubic-bezier(.16,1,.3,1) forwards;
-}
+.chaos-bus{position:absolute;bottom:18%;left:-320px;width:280px;animation:bus-ride 8s cubic-bezier(.16,1,.3,1) forwards}
 @keyframes bus-ride{0%{left:-320px}60%{left:50%;transform:translateX(-50%)}80%{left:50%;transform:translateX(-50%) scaleX(1)}100%{left:110%;transform:translateX(0)}}
-/* les skis */
-.chaos-ski{
-  position:absolute;width:70px;opacity:0;
-  animation:ski-fall 1.4s cubic-bezier(.16,1,.3,1) forwards;
-}
+.chaos-ski{position:absolute;width:70px;opacity:0;animation:ski-fall 1.4s cubic-bezier(.16,1,.3,1) forwards}
 @keyframes ski-fall{0%{opacity:0;transform:rotate(-40deg) translateY(-80px)}30%{opacity:1}100%{opacity:.6;transform:rotate(var(--r,15deg)) translateY(var(--dy,320px))}}
-/* les silhouettes bagarre */
-.chaos-fight{
-  position:absolute;bottom:12%;right:8%;
-  display:flex;gap:-20px;
-  opacity:0;animation:fight-appear 1s ease 3s forwards;
-}
+.chaos-fight{position:absolute;bottom:12%;right:8%;display:flex;gap:-20px;opacity:0;animation:fight-appear 1s ease 3s forwards}
 @keyframes fight-appear{to{opacity:1}}
-.chaos-fig{
-  width:40px;height:80px;
-  animation:fight-anim 0.4s ease-in-out infinite alternate;
-}
+.chaos-fig{width:40px;height:80px;animation:fight-anim 0.4s ease-in-out infinite alternate}
 .chaos-fig:nth-child(2){animation-delay:.2s;animation-direction:alternate-reverse}
-/* les mots qui flashent */
-.chaos-word{
-  position:absolute;
-  font:800 clamp(18px,3vw,36px)/1.1 var(--it);font-style:italic;
-  color:rgba(231,227,218,.18);
-  pointer-events:none;user-select:none;
-  opacity:0;animation:word-flash var(--dur,2s) ease var(--delay,0s) infinite;
-}
+@keyframes fight-anim{from{transform:translateX(0) rotate(-5deg)}to{transform:translateX(4px) rotate(5deg)}}
+.chaos-word{position:absolute;font:800 clamp(18px,3vw,36px)/1.1 var(--it);font-style:italic;color:rgba(231,227,218,.18);pointer-events:none;user-select:none;opacity:0;animation:word-flash var(--dur,2s) ease var(--delay,0s) infinite}
 @keyframes word-flash{0%,100%{opacity:0}20%,80%{opacity:1}}
-/* inclinaison progressive */
 .chaos-tilt{animation:tilt-page 60s linear forwards}
 @keyframes tilt-page{0%{transform:rotate(0)}50%{transform:rotate(-2deg) scale(1.01)}100%{transform:rotate(0) scale(1)}}
-/* neige de papier */
-.chaos-flake{
-  position:absolute;top:-20px;
-  width:6px;height:6px;background:var(--fg);opacity:.3;border-radius:1px;
-  animation:flake-fall var(--spd,4s) linear var(--dl,0s) infinite;
-}
+.chaos-flake{position:absolute;top:-20px;width:6px;height:6px;background:var(--fg);opacity:.3;border-radius:1px;animation:flake-fall var(--spd,4s) linear var(--dl,0s) infinite}
 @keyframes flake-fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
-/* barre de progression en bas */
-.chaos-bar{
-  position:absolute;bottom:0;left:0;height:3px;
-  background:var(--clin2);width:100%;
-  transform-origin:left;animation:bar-drain 60s linear forwards;
-}
+.chaos-bar{position:absolute;bottom:0;left:0;height:3px;background:var(--clin2);width:100%;transform-origin:left;animation:bar-drain 60s linear forwards}
 @keyframes bar-drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-/* bouton stop en haut à droite */
-#spoil-stop{
-  position:absolute;top:22px;right:22px;z-index:10;
-  font:500 11px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;
-  background:transparent;border:1px solid rgba(169,199,216,.35);color:var(--clin2);
-  padding:10px 16px;cursor:pointer;opacity:0;
-  animation:appear-btn 1s ease 4s forwards;
-}
+#spoil-stop{position:absolute;top:22px;right:22px;z-index:10;font:500 11px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;background:transparent;border:1px solid rgba(169,199,216,.35);color:var(--clin2);padding:10px 16px;cursor:pointer;opacity:0;animation:appear-btn 1s ease 4s forwards}
 @keyframes appear-btn{to{opacity:1}}
 #spoil-stop:hover{background:rgba(169,199,216,.1)}
+
+/* ——— TEASER ——— */
+#teaser{position:fixed;inset:0;z-index:500;background:#0D1013;overflow-y:auto;display:none;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(80px,12vh,140px) var(--pad)}
+#teaser.on{display:flex}
+.teaser-label{font:400 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--clin2);opacity:0;animation:tl-in .6s ease 0.2s forwards}
+.teaser-fragment{max-width:600px;margin:40px 0;display:flex;flex-direction:column;gap:14px}
+.tl{font:400 clamp(16px,2vw,21px)/1.65 var(--it);font-style:italic;color:var(--fg);opacity:0}
+.tl.beat{color:var(--mut)}
+.tl.big{font:600 clamp(22px,3vw,32px)/1.3 var(--sans);letter-spacing:-.02em;font-style:normal;color:var(--clin)}
+.tl:nth-child(1){animation:tl-in .8s ease 0.6s forwards}
+.tl:nth-child(2){animation:tl-in .8s ease 1.2s forwards}
+.tl:nth-child(3){animation:tl-in .8s ease 2s forwards}
+.tl:nth-child(4){animation:tl-in .8s ease 2.6s forwards}
+.tl:nth-child(5){animation:tl-in .8s ease 3.4s forwards}
+.tl:nth-child(6){animation:tl-in .8s ease 4s forwards}
+.tl:nth-child(7){animation:tl-in .8s ease 4.8s forwards}
+.tl:nth-child(8){animation:tl-in .8s ease 5.4s forwards}
+.tl:nth-child(9){animation:tl-in .8s ease 6.2s forwards}
+.tl:nth-child(10){animation:tl-in .8s ease 6.8s forwards}
+@keyframes tl-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.teaser-note{font:400 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);opacity:0;animation:tl-in .8s ease 7.6s forwards;margin-top:20px}
+.teaser-close-btn{height:52px;padding:0 28px;border:1px solid rgba(169,199,216,.3);background:transparent;color:var(--mut);font:500 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;cursor:pointer;opacity:0;animation:tl-in .8s ease 8.4s forwards;margin-top:40px}
+.teaser-close-btn:hover{color:var(--clin2);border-color:rgba(169,199,216,.6)}
 </style>
 </head>
 <body>
@@ -221,9 +229,57 @@
     <p class="egg-q">Déverrouiller <span class="dash">pour&nbsp;qui</span>&nbsp;?</p>
     <div class="egg-row">
       <button class="egg-btn clin" data-chaos>Que pour moi</button>
+      <button class="egg-btn clin" id="btn-create-room">Créer un lien privé</button>
       <button class="egg-btn" data-chaos>Pour tout le monde</button>
     </div>
-    <p class="egg-note">Les deux mènent au même endroit.</p>
+    <p class="egg-note">Lien privé → tes amis rejoignent, tu lances toi-même.</p>
+  </div>
+
+  <div class="egg-step" id="step-room">
+    <p class="egg-q" style="font-size:clamp(18px,3vw,32px);letter-spacing:-.02em">Salle <span class="dash">privée</span></p>
+    <div class="room-panel">
+      <p class="room-panel-title">Lien à partager</p>
+      <div class="room-link-box">
+        <a class="room-link-url" id="room-link-url" target="_blank" href="#"></a>
+        <button class="room-copy-btn" id="room-copy-btn">Copier</button>
+      </div>
+      <div class="room-members-header">
+        <span class="room-members-label">Connectés</span>
+        <span class="room-online-pill" id="room-online-count">0</span>
+      </div>
+      <div id="room-member-list"></div>
+      <button class="room-launch-btn" id="room-launch-btn">⚡ Lancer le compte à rebours</button>
+    </div>
+    <button class="egg-btn" id="room-cancel-btn" style="margin-top:8px;font-size:10px;opacity:.5">Annuler</button>
+  </div>
+
+</div>
+
+<!-- GUEST OVERLAY -->
+<div id="guest-overlay" aria-modal="true" role="dialog" aria-label="Rejoindre la session privée">
+
+  <div id="guest-join">
+    <p style="font:400 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--clin2)">SESSION PRIVÉE · TOME 0</p>
+    <p style="font:800 clamp(28px,6vw,72px)/.9 var(--sans);font-stretch:78%;letter-spacing:-.04em;color:var(--fg);margin:0">Ton <span style="color:var(--clin2)">prénom</span>&nbsp;?</p>
+    <p style="font:400 14px/1.5 var(--it);font-style:italic;color:var(--mut);margin:0">Pas de compte nécessaire. Juste ton vrai prénom.</p>
+    <form id="guest-prenom-form" autocomplete="off">
+      <label class="guest-prenom-label" for="guest-prenom-input" style="display:none">Prénom</label>
+      <input id="guest-prenom-input" type="text" name="prenom" placeholder="Prénom…" maxlength="40" autocomplete="off" spellcheck="false" required>
+      <div id="guest-error"></div>
+      <button type="submit" class="guest-submit-btn">Rejoindre →</button>
+    </form>
+  </div>
+
+  <div id="guest-waiting">
+    <p class="waiting-prenom" id="waiting-prenom-display"></p>
+    <div class="waiting-dots"><div class="waiting-dot"></div><div class="waiting-dot"></div><div class="waiting-dot"></div></div>
+    <p class="waiting-status">En attente de l'hôte</p>
+    <p class="waiting-count-line"><span id="waiting-count">0</span> personne(s) connectée(s)</p>
+  </div>
+
+  <div id="guest-banned">
+    <p class="banned-title">Exclu</p>
+    <p class="banned-msg">L'hôte t'a retiré de la session.<br>Dommage.</p>
   </div>
 
 </div>
@@ -254,7 +310,6 @@
 
   <!-- Les silhouettes (Wyatt + Bastien) -->
   <div class="chaos-fight" aria-hidden="true">
-    <!-- Wyatt -->
     <svg class="chaos-fig" viewBox="0 0 40 80" fill="none">
       <circle cx="20" cy="10" r="8" fill="#E7E3DA" opacity=".7"/>
       <line x1="20" y1="18" x2="20" y2="50" stroke="#E7E3DA" stroke-width="2.5" opacity=".7"/>
@@ -263,7 +318,6 @@
       <line x1="20" y1="50" x2="10" y2="70" stroke="#E7E3DA" stroke-width="2.5" opacity=".7"/>
       <line x1="20" y1="50" x2="30" y2="70" stroke="#E7E3DA" stroke-width="2.5" opacity=".7"/>
     </svg>
-    <!-- Bastien (bonnet rouge) -->
     <svg class="chaos-fig" viewBox="0 0 40 80" fill="none" style="margin-left:-16px">
       <circle cx="20" cy="10" r="8" fill="#E7E3DA" opacity=".7"/>
       <rect x="12" y="2" width="16" height="8" rx="2" fill="#8A4B2E" opacity=".9"/>
@@ -272,18 +326,47 @@
       <line x1="20" y1="28" x2="6" y2="24" stroke="#E7E3DA" stroke-width="2" opacity=".7"/>
       <line x1="20" y1="50" x2="10" y2="70" stroke="#E7E3DA" stroke-width="2.5" opacity=".7"/>
       <line x1="20" y1="50" x2="30" y2="70" stroke="#E7E3DA" stroke-width="2.5" opacity=".7"/>
-      <!-- sang sur le nez -->
       <path d="M18 15 l2 6" stroke="#8A4B2E" stroke-width="1.5" stroke-linecap="round" opacity=".9"/>
     </svg>
   </div>
 
-  <!-- Mots qui flashent -->
+  <!-- Mots qui flashent — plus nombreux -->
   <span class="chaos-word" style="top:14%;left:8%;--dur:3.2s;--delay:.4s">Touraine</span>
-  <span class="chaos-word" style="top:22%;right:12%;--dur:2.8s;--delay:1.1s;font-size:clamp(14px,2vw,24px)">samedi 7 février 1981</span>
+  <span class="chaos-word" style="top:22%;right:12%;--dur:2.8s;--delay:1.1s;font-size:clamp(13px,1.8vw,22px)">samedi 7 février 1981</span>
   <span class="chaos-word" style="top:62%;left:14%;--dur:4s;--delay:.7s">Allez.</span>
-  <span class="chaos-word" style="bottom:28%;right:18%;--dur:3.5s;--delay:2s;font-size:clamp(12px,1.6vw,20px)">— quelque chose dans le moteur —</span>
+  <span class="chaos-word" style="bottom:28%;right:18%;--dur:3.5s;--delay:2s;font-size:clamp(11px,1.4vw,18px)">— quelque chose dans le moteur —</span>
   <span class="chaos-word" style="top:38%;left:50%;transform:translateX(-50%);--dur:5s;--delay:3s;text-align:center">il avait peur pour quelqu'un</span>
-  <span class="chaos-word" style="bottom:40%;left:6%;--dur:2.4s;--delay:5s;font-size:clamp(28px,5vw,60px);opacity:.06">LE TREIZE FÉVRIER</span>
+  <span class="chaos-word" style="bottom:40%;left:6%;--dur:2.4s;--delay:5s;font-size:clamp(28px,5vw,60px);opacity:.05">LE TREIZE FÉVRIER</span>
+  <span class="chaos-word" style="top:8%;right:22%;--dur:2.2s;--delay:1.8s;font-size:clamp(28px,5vw,62px)">Wyatt</span>
+  <span class="chaos-word" style="top:50%;left:4%;--dur:3.8s;--delay:2.4s;font-size:clamp(22px,4vw,50px)">Bastien</span>
+  <span class="chaos-word" style="bottom:14%;left:28%;--dur:3s;--delay:.9s;font-size:clamp(11px,1.4vw,17px)">le bonnet rouge</span>
+  <span class="chaos-word" style="top:30%;right:4%;--dur:4.2s;--delay:3.5s;font-size:clamp(12px,1.5vw,19px)">les Alpes · la neige</span>
+  <span class="chaos-word" style="top:72%;right:30%;--dur:2.6s;--delay:1.4s;font-size:clamp(14px,2vw,24px)">il savait</span>
+  <span class="chaos-word" style="bottom:20%;left:50%;transform:translateX(-50%);--dur:3s;--delay:4.2s;font-size:clamp(11px,1.5vw,18px)">personne n'a rien dit</span>
+  <span class="chaos-word" style="top:18%;left:36%;--dur:2s;--delay:6s;font-size:clamp(12px,1.6vw,20px)">— t'as entendu ? —</span>
+  <span class="chaos-word" style="bottom:52%;right:6%;--dur:4.5s;--delay:2.8s;font-size:clamp(32px,6vw,80px);opacity:.05">1981</span>
+  <span class="chaos-word" style="top:44%;left:20%;--dur:1.8s;--delay:7s;font-size:clamp(18px,3vw,38px)">attends</span>
+  <span class="chaos-word" style="bottom:34%;right:12%;--dur:3.2s;--delay:5.5s;font-size:clamp(13px,1.8vw,22px)">— frère —</span>
+  <span class="chaos-word" style="top:6%;left:44%;--dur:2.5s;--delay:8s;font-size:clamp(14px,2vw,26px)">14 ans</span>
+  <span class="chaos-word" style="bottom:60%;left:38%;--dur:3.6s;--delay:9s;font-size:clamp(11px,1.4vw,17px)">c'était avant</span>
+</div>
+
+<!-- TEASER (après le chaos) -->
+<div id="teaser" aria-live="polite">
+  <p class="teaser-label">fragment · avant le Tome 0 · non canonique</p>
+  <div class="teaser-fragment">
+    <p class="tl">Samedi 7 février 1981.</p>
+    <p class="tl beat">Le car Touraine chauffe depuis Blois.</p>
+    <p class="tl">Wyatt a 14 ans.</p>
+    <p class="tl beat">Il ne regarde pas par la fenêtre.</p>
+    <p class="tl">Il surveille le couloir.</p>
+    <p class="tl big">Bastien dort.</p>
+    <p class="tl beat" style="font-style:italic;font-family:var(--it)">Il ne devrait pas.</p>
+    <p class="tl" style="color:var(--mut);font-size:clamp(13px,1.5vw,16px)">— quelque chose claque dans le moteur —</p>
+    <p class="tl beat" style="color:rgba(138,75,46,.6);font-size:clamp(11px,1.3vw,14px);letter-spacing:.1em;font-family:var(--mono)">13 FÉVRIER · TOURAINE · 1981</p>
+  </div>
+  <p class="teaser-note">fragment · tome 0 · non canonique · avant le sceau</p>
+  <button class="teaser-close-btn" id="teaser-close-btn">Refermer le sceau</button>
 </div>
 
 <footer class="m-foot">
@@ -296,42 +379,251 @@
 <script src="/assets/js/term.js" data-site="siroxtag" defer></script>
 <script>
 (function () {
-  /* ——— COMPTE À REBOURS PUBLIC ——— */
-  const UNLOCK = new Date('2031-07-11T00:00:00');
-  const pad = n => String(n).padStart(2, '0');
-  function tickPublic() {
-    const diff = UNLOCK - Date.now();
-    if (diff <= 0) { document.getElementById('countdown').hidden = true; return; }
-    const s = Math.floor(diff / 1000);
-    const prevS = document.getElementById('cd-s').textContent;
-    document.getElementById('cd-j').textContent = Math.floor(s / 86400);
-    document.getElementById('cd-h').textContent = pad(Math.floor(s % 86400 / 3600));
-    document.getElementById('cd-m').textContent = pad(Math.floor(s % 3600 / 60));
-    document.getElementById('cd-s').textContent = pad(s % 60);
-    if (prevS !== pad(s % 60)) {
-      const u = document.getElementById('u-s');
-      u.classList.remove('tick'); void u.offsetWidth; u.classList.add('tick');
-      setTimeout(() => u.classList.remove('tick'), 200);
-    }
-  }
-  tickPublic(); setInterval(tickPublic, 1000);
+'use strict';
 
-  /* ——— ADMIN EASTER EGG ——— */
-  addEventListener('DOMContentLoaded', async () => {
+/* ===================== AUDIO (Web Audio API) ===================== */
+let audioCtx = null;
+
+function initAudio() {
+  if (!audioCtx) {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function playHorn() {
+  try {
+    const ctx = initAudio();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    // Klaxon camion : sawtooth basse fréquence ~80 Hz
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(78, ctx.currentTime);
+    osc.frequency.linearRampToValueAtTime(84, ctx.currentTime + 0.4);
+    osc.frequency.setValueAtTime(80, ctx.currentTime + 1.0);
+    gain.gain.setValueAtTime(0, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0.35, ctx.currentTime + 0.08);
+    gain.gain.setValueAtTime(0.35, ctx.currentTime + 1.0);
+    gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 1.6);
+    // un peu de distorsion : waveshaper simple
+    const shaper = ctx.createWaveShaper();
+    const curve = new Float32Array(256);
+    for (let i = 0; i < 256; i++) {
+      const x = (i * 2) / 256 - 1;
+      curve[i] = (Math.PI + 200) * x / (Math.PI + 200 * Math.abs(x));
+    }
+    shaper.curve = curve;
+    osc.connect(shaper);
+    shaper.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 1.6);
+  } catch (e) { /* silencieux si pas d'audio */ }
+}
+
+function playHornRepeat() {
+  playHorn();
+  setTimeout(playHorn, 2000);
+}
+
+function playPunch() {
+  try {
+    const ctx = initAudio();
+    const bufSize = Math.floor(ctx.sampleRate * 0.14);
+    const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) {
+      // bruit blanc avec décroissance exponentielle
+      const env = Math.pow(1 - i / bufSize, 2.5);
+      data[i] = (Math.random() * 2 - 1) * env;
+    }
+    const src = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    // filtre passe-bas pour donner du "corp" au coup de poing
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(800, ctx.currentTime);
+    filter.Q.setValueAtTime(1.5, ctx.currentTime);
+    src.buffer = buf;
+    gain.gain.setValueAtTime(0.8, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.14);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    src.start();
+  } catch (e) { /* silencieux */ }
+}
+
+function playCrash() {
+  try {
+    const ctx = initAudio();
+    const bufSize = Math.floor(ctx.sampleRate * 0.4);
+    const buf = ctx.createBuffer(1, bufSize, ctx.sampleRate);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < bufSize; i++) {
+      const env = Math.pow(1 - i / bufSize, 1.2);
+      data[i] = (Math.random() * 2 - 1) * env * 0.6;
+    }
+    const src = ctx.createBufferSource();
+    const gain = ctx.createGain();
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'highpass';
+    filter.frequency.setValueAtTime(400, ctx.currentTime);
+    src.buffer = buf;
+    gain.gain.setValueAtTime(0.5, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.4);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    src.start();
+  } catch (e) { /* silencieux */ }
+}
+
+/* ===================== COMPTE À REBOURS PUBLIC ===================== */
+const UNLOCK = new Date('2031-07-11T00:00:00');
+const pad = n => String(n).padStart(2, '0');
+function tickPublic() {
+  const diff = UNLOCK - Date.now();
+  if (diff <= 0) { document.getElementById('countdown').hidden = true; return; }
+  const s = Math.floor(diff / 1000);
+  const prevS = document.getElementById('cd-s').textContent;
+  document.getElementById('cd-j').textContent = Math.floor(s / 86400);
+  document.getElementById('cd-h').textContent = pad(Math.floor(s % 86400 / 3600));
+  document.getElementById('cd-m').textContent = pad(Math.floor(s % 3600 / 60));
+  document.getElementById('cd-s').textContent = pad(s % 60);
+  if (prevS !== pad(s % 60)) {
+    const u = document.getElementById('u-s');
+    u.classList.remove('tick'); void u.offsetWidth; u.classList.add('tick');
+    setTimeout(() => u.classList.remove('tick'), 200);
+  }
+}
+tickPublic(); setInterval(tickPublic, 1000);
+
+/* ===================== ESCAPE HTML ===================== */
+function escHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+/* ===================== CHAOS ===================== */
+function startChaos(onEnd) {
+  const chaos = document.getElementById('chaos');
+  chaos.classList.add('on');
+  document.body.style.overflow = 'hidden';
+
+  // Sons : klaxon au passage du bus (~1s), coups de poing à la bagarre (~3s)
+  setTimeout(playHornRepeat, 1000);
+  setTimeout(playCrash, 1200);
+  setTimeout(() => { playPunch(); setTimeout(playPunch, 320); setTimeout(playPunch, 700); }, 3200);
+  setTimeout(() => { playPunch(); setTimeout(playPunch, 450); }, 7000);
+  setTimeout(() => { playPunch(); setTimeout(playPunch, 300); setTimeout(playPunch, 680); }, 14000);
+  setTimeout(playCrash, 25000);
+  setTimeout(() => { playPunch(); playHorn(); }, 40000);
+
+  // Flocons de papier
+  for (let i = 0; i < 32; i++) {
+    const f = document.createElement('div');
+    f.className = 'chaos-flake';
+    f.style.cssText = `left:${Math.random()*100}%;--spd:${3+Math.random()*5}s;--dl:${Math.random()*6}s;width:${3+Math.random()*7}px;height:${3+Math.random()*7}px`;
+    chaos.appendChild(f);
+  }
+
+  // Skis qui tombent
+  const skiPaths = [
+    'M4 2 L8 60 M6 2 L10 60',
+    'M2 2 L10 55 M4 2 L12 55',
+    'M0 5 L14 50'
+  ];
+  for (let i = 0; i < 9; i++) {
+    const ski = document.createElement('div');
+    ski.className = 'chaos-ski';
+    ski.style.cssText = `left:${5+Math.random()*90}%;top:${-20+Math.random()*10}%;--r:${-30+Math.random()*80}deg;--dy:${250+Math.random()*200}px;animation-delay:${Math.random()*8}s;animation-duration:${1.1+Math.random()*.9}s`;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 16 64');
+    svg.setAttribute('fill','none');
+    svg.style.cssText='width:100%;height:70px';
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('d', skiPaths[i%3]);
+    path.setAttribute('stroke','#A9C7D8');
+    path.setAttribute('stroke-width','2');
+    path.setAttribute('stroke-linecap','round');
+    svg.appendChild(path);
+    ski.appendChild(svg);
+    chaos.appendChild(ski);
+  }
+
+  // Countdown 60 → 0
+  const numEl = document.getElementById('chaos-num');
+  let remaining = 60;
+  numEl.textContent = remaining;
+  numEl.style.opacity = '1';
+  numEl.style.transition = '';
+
+  const timer = setInterval(() => {
+    remaining--;
+    numEl.textContent = remaining;
+    if (remaining <= 15) numEl.classList.add('red');
+    if (remaining <= 0) { clearInterval(timer); endChaos(); }
+  }, 1000);
+
+  document.getElementById('spoil-stop').onclick = () => {
+    clearInterval(timer);
+    endChaos();
+  };
+
+  function endChaos() {
+    numEl.style.transition = 'opacity .8s';
+    numEl.style.opacity = '0';
+    setTimeout(() => {
+      chaos.classList.remove('on');
+      chaos.querySelectorAll('.chaos-flake,.chaos-ski').forEach(el => el.remove());
+      numEl.classList.remove('red');
+      document.body.style.overflow = '';
+      showTeaser();
+      if (typeof onEnd === 'function') onEnd();
+    }, 900);
+  }
+}
+
+/* ===================== TEASER ===================== */
+function showTeaser() {
+  const t = document.getElementById('teaser');
+  t.classList.add('on');
+  document.body.style.overflow = 'hidden';
+
+  document.getElementById('teaser-close-btn').onclick = () => {
+    t.classList.remove('on');
+    document.body.style.overflow = '';
+    // Reafficher le bouton admin si dispo
+    const eggBtn = document.getElementById('admin-egg-btn');
+    if (!eggBtn.hidden) setTimeout(() => eggBtn.classList.add('show'), 400);
+  };
+}
+
+/* ===================== DÉTECTION DU PARAMÈTRE ROOM ===================== */
+const urlParams = new URL(location.href).searchParams;
+const roomParam = (urlParams.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);
+
+if (roomParam) {
+  /* ---- FLUX INVITÉ ---- */
+  document.addEventListener('DOMContentLoaded', () => initGuestFlow(roomParam));
+} else {
+  /* ---- FLUX ADMIN ---- */
+  document.addEventListener('DOMContentLoaded', async () => {
     if (!window.SXA) return;
     let user;
     try { user = await SXA.me(); } catch (e) { return; }
     if (!user || !user.owner) return;
 
-    // Révéler le bouton discret
     const eggBtn = document.getElementById('admin-egg-btn');
     eggBtn.removeAttribute('hidden');
     setTimeout(() => eggBtn.classList.add('show'), 800);
 
     const overlay = document.getElementById('egg-overlay');
+    let roomPollInterval = null;
 
     function showStep(id) {
-      document.querySelectorAll('.egg-step').forEach(s => s.classList.remove('active'));
+      overlay.querySelectorAll('.egg-step').forEach(s => s.classList.remove('active'));
       const el = document.getElementById('step-' + id);
       if (el) el.classList.add('active');
     }
@@ -345,101 +637,214 @@
     function closeOverlay() {
       overlay.classList.remove('on');
       document.body.style.overflow = '';
+      clearInterval(roomPollInterval);
       showStep(1);
     }
 
-    eggBtn.addEventListener('click', openOverlay);
+    eggBtn.addEventListener('click', () => { initAudio(); openOverlay(); });
 
     overlay.querySelectorAll('[data-next]').forEach(btn => {
-      btn.addEventListener('click', () => showStep(btn.dataset.next));
+      btn.addEventListener('click', () => { initAudio(); showStep(btn.dataset.next); });
     });
+
     overlay.querySelectorAll('[data-close]').forEach(btn => {
       btn.addEventListener('click', closeOverlay);
     });
 
-    // Boutons chaos (pour toi / pour tout le monde)
+    // Chaos solo / tout le monde
     overlay.querySelectorAll('[data-chaos]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        closeOverlay();
-        startChaos();
-      });
+      btn.addEventListener('click', () => { closeOverlay(); startChaos(); });
     });
 
-    /* ——— CHAOS ——— */
-    function startChaos() {
-      const chaos = document.getElementById('chaos');
-      chaos.classList.add('on');
-      document.body.style.overflow = 'hidden';
-
-      // Flocons de papier
-      for (let i = 0; i < 28; i++) {
-        const f = document.createElement('div');
-        f.className = 'chaos-flake';
-        f.style.cssText = `left:${Math.random()*100}%;--spd:${3+Math.random()*5}s;--dl:${Math.random()*6}s;width:${4+Math.random()*8}px;height:${4+Math.random()*8}px`;
-        chaos.appendChild(f);
+    // Créer une salle privée
+    document.getElementById('btn-create-room').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-create-room');
+      btn.disabled = true;
+      btn.textContent = 'Création…';
+      try {
+        const r = await fetch('/api/m13room', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-sx': '1' },
+          credentials: 'include',
+          body: JSON.stringify({ action: 'create' })
+        });
+        const data = await r.json();
+        if (!r.ok) throw new Error(data.error || 'Erreur');
+        showStep('room');
+        setupRoomPanel(data.id);
+      } catch (e) {
+        btn.disabled = false;
+        btn.textContent = 'Créer un lien privé';
+        alert('Erreur : ' + e.message);
       }
+    });
 
-      // Skis qui tombent
-      const skiPaths = [
-        'M4 2 L8 60 M6 2 L10 60',
-        'M2 2 L10 55 M4 2 L12 55',
-        'M0 5 L14 50'
-      ];
-      for (let i = 0; i < 7; i++) {
-        const ski = document.createElement('div');
-        ski.className = 'chaos-ski';
-        ski.style.cssText = `left:${5+Math.random()*90}%;top:${-20+Math.random()*10}%;--r:${-30+Math.random()*80}deg;--dy:${250+Math.random()*200}px;animation-delay:${Math.random()*6}s;animation-duration:${1.2+Math.random()*.8}s`;
-        const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
-        svg.setAttribute('viewBox','0 0 16 64');
-        svg.setAttribute('fill','none');
-        svg.style.cssText='width:100%;height:70px';
-        const path = document.createElementNS('http://www.w3.org/2000/svg','path');
-        path.setAttribute('d', skiPaths[i%3]);
-        path.setAttribute('stroke','#A9C7D8');
-        path.setAttribute('stroke-width','2');
-        path.setAttribute('stroke-linecap','round');
-        svg.appendChild(path);
-        ski.appendChild(svg);
-        chaos.appendChild(ski);
-      }
+    document.getElementById('room-cancel-btn').addEventListener('click', closeOverlay);
 
-      // Countdown 60 → 0
-      const numEl = document.getElementById('chaos-num');
-      let remaining = 60;
-      numEl.textContent = remaining;
-      const timer = setInterval(() => {
-        remaining--;
-        numEl.textContent = remaining;
-        if (remaining <= 15) numEl.classList.add('red');
-        if (remaining <= 0) {
-          clearInterval(timer);
-          endChaos();
+    function setupRoomPanel(roomId) {
+      const link = location.origin + '/m13/tome-0/?room=' + roomId;
+      const urlEl = document.getElementById('room-link-url');
+      urlEl.textContent = link;
+      urlEl.href = link;
+
+      document.getElementById('room-copy-btn').onclick = () => {
+        navigator.clipboard.writeText(link).catch(() => {});
+        document.getElementById('room-copy-btn').textContent = '✓ Copié';
+        setTimeout(() => { document.getElementById('room-copy-btn').textContent = 'Copier'; }, 2000);
+      };
+
+      document.getElementById('room-launch-btn').onclick = async () => {
+        const lbtn = document.getElementById('room-launch-btn');
+        lbtn.disabled = true;
+        lbtn.textContent = 'Lancement…';
+        try {
+          await fetch('/api/m13room', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-sx': '1' },
+            credentials: 'include',
+            body: JSON.stringify({ action: 'launch', room: roomId })
+          });
+          clearInterval(roomPollInterval);
+          closeOverlay();
+          startChaos();
+        } catch (e) {
+          lbtn.disabled = false;
+          lbtn.textContent = '⚡ Lancer le compte à rebours';
+          alert('Erreur : ' + e.message);
         }
-      }, 1000);
+      };
 
-      // Bouton stop
-      document.getElementById('spoil-stop').addEventListener('click', () => {
-        clearInterval(timer);
-        endChaos();
-      });
-
-      function endChaos() {
-        // Transition : on ferme le chaos et on reverouille
-        numEl.style.transition = 'opacity .8s';
-        numEl.style.opacity = '0';
-        setTimeout(() => {
-          chaos.classList.remove('on');
-          // Nettoyer les éléments ajoutés dynamiquement
-          chaos.querySelectorAll('.chaos-flake,.chaos-ski').forEach(el => el.remove());
-          document.body.style.overflow = '';
-          // Petit toast
-          if (window.SX) window.SX.toast('Le sceau a tenu. Pour l\'instant.');
-          // Remettre le bouton
-          eggBtn.classList.add('show');
-        }, 900);
+      function refreshMembers() {
+        fetch('/api/m13room?room=' + roomId)
+          .then(r => r.json())
+          .then(data => {
+            document.getElementById('room-online-count').textContent = data.online_count;
+            const list = document.getElementById('room-member-list');
+            const active = (data.members || []).filter(m => !m.banned);
+            list.innerHTML = active.map(m =>
+              `<div class="room-member-row">
+                <span class="room-dot ${m.online ? 'on' : ''}"></span>
+                <span class="room-member-name">${escHtml(m.prenom)}</span>
+                <button class="room-ban-btn" data-ban="${m.id}" data-room="${roomId}">Exclure</button>
+              </div>`
+            ).join('');
+            list.querySelectorAll('[data-ban]').forEach(b => {
+              b.addEventListener('click', async () => {
+                b.disabled = true;
+                b.textContent = '…';
+                try {
+                  await fetch('/api/m13room', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'x-sx': '1' },
+                    credentials: 'include',
+                    body: JSON.stringify({ action: 'ban', room: b.dataset.room, member_id: +b.dataset.ban })
+                  });
+                  refreshMembers();
+                } catch (e) { b.disabled = false; b.textContent = 'Exclure'; }
+              });
+            });
+          }).catch(() => {});
       }
+
+      refreshMembers();
+      roomPollInterval = setInterval(refreshMembers, 3000);
     }
   });
+}
+
+/* ===================== FLUX INVITÉ ===================== */
+function initGuestFlow(roomId) {
+  const guestOverlay = document.getElementById('guest-overlay');
+  guestOverlay.classList.add('on');
+  document.body.style.overflow = 'hidden';
+
+  const tokenKey = 'm13_tok_' + roomId;
+  const prenomKey = 'm13_prn_' + roomId;
+
+  // Reconnexion automatique si déjà rejoint
+  let savedToken, savedPrenom;
+  try {
+    savedToken = sessionStorage.getItem(tokenKey);
+    savedPrenom = sessionStorage.getItem(prenomKey);
+  } catch (e) {}
+
+  if (savedToken && savedPrenom) {
+    showWaiting(savedPrenom, savedToken);
+    return;
+  }
+
+  // Formulaire de prénom
+  document.getElementById('guest-prenom-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    initAudio();
+    const prenom = document.getElementById('guest-prenom-input').value.trim();
+    if (!prenom) return;
+    const btn = e.target.querySelector('button[type="submit"]');
+    const errEl = document.getElementById('guest-error');
+    btn.disabled = true;
+    errEl.textContent = '';
+    try {
+      const r = await fetch('/api/m13room', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'x-sx': '1' },
+        body: JSON.stringify({ action: 'join', room: roomId, prenom })
+      });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || 'Erreur');
+      try {
+        sessionStorage.setItem(tokenKey, data.token);
+        sessionStorage.setItem(prenomKey, prenom);
+      } catch (e) {}
+      showWaiting(prenom, data.token);
+    } catch (err) {
+      btn.disabled = false;
+      errEl.textContent = err.message;
+    }
+  });
+
+  function showWaiting(prenom, token) {
+    document.getElementById('guest-join').style.display = 'none';
+    const w = document.getElementById('guest-waiting');
+    w.style.display = 'flex';
+    document.getElementById('waiting-prenom-display').textContent = prenom;
+
+    let pollInterval = setInterval(async () => {
+      try {
+        const r = await fetch('/api/m13room', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-sx': '1' },
+          body: JSON.stringify({ action: 'ping', room: roomId, token })
+        });
+        const data = await r.json();
+
+        if (data.banned) {
+          clearInterval(pollInterval);
+          w.style.display = 'none';
+          document.getElementById('guest-banned').style.display = 'flex';
+          return;
+        }
+
+        if (data.launched) {
+          clearInterval(pollInterval);
+          guestOverlay.classList.remove('on');
+          document.body.style.overflow = '';
+          startChaos();
+          return;
+        }
+
+        // Mise à jour du compteur
+        fetch('/api/m13room?room=' + roomId)
+          .then(r2 => r2.json())
+          .then(d => {
+            const n = d.online_count || 0;
+            document.getElementById('waiting-count').textContent = n + ' personne' + (n > 1 ? 's' : '');
+          }).catch(() => {});
+
+      } catch (e) { /* ignore réseau */ }
+    }, 3000);
+  }
+}
+
 })();
 </script>
 </body>
