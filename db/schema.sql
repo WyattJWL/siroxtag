@@ -151,3 +151,10 @@ create table if not exists m13_room_members (
   banned      boolean not null default false
 );
 create index if not exists room_members_room on m13_room_members (room_id);
+
+-- Tome 0 : déverrouillage global (Pour tout le monde)
+create table if not exists m13_config (
+  key   text primary key,
+  value text not null,
+  set_at timestamptz not null default now()
+);

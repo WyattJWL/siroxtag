@@ -1,11 +1,107 @@
-// PROJECT-M13 : la saga, publiée chapitre par chapitre (un chapitre chaque jeudi).
-// GET            : la liste des chapitres (titre visible seulement une fois sorti) et ma progression
-// GET ?t=1&c=1   : le texte d’un chapitre sorti (compte Siroxtag obligatoire)
-// POST {t,c,pct,done} : enregistrer où j’en suis
-// Les textes sont chiffrés dans content/m13/book.json (clé M13_KEY) : rien n’est lisible avant sa date, même dans le code.
-import { readFileSync } from 'node:fs';
-import { createDecipheriv } from 'node:crypto';
-import { handle, readBody, send, q, HttpError, currentUser, requireUser, limit } from './_lib/core.js';
+// PROJECT-M13 : chapitres + salles privées Tome 0.
+// GET            : liste des chapitres + progression
+// GET ?t=1&c=1   : texte d’un chapitre (compte requis)
+// GET ?room=ID   : état d’une salle privée
+// POST {t,c,pct,done}          : progression chapitre
+// POST {action:’create’|...}   : actions salle privée
+import { readFileSync } from ‘node:fs’;
+import { createDecipheriv, randomBytes } from ‘node:crypto’;
+import { handle, readBody, send, q, HttpError, currentUser, requireUser, limit } from ‘./_lib/core.js’;
+
+/* ===================== SALLES PRIVÉES ===================== */
+const ROOM_CHARS = ‘ABCDEFGHJKLMNPQRSTUVWXYZ23456789’;
+const roomUid = (n = 6) => Array.from(randomBytes(n), b => ROOM_CHARS[b % ROOM_CHARS.length]).join(‘’);
+const clip = (s, n) => String(s ?? ‘’).replace(/[\u0000-\u001F<>]/g, ‘’).trim().slice(0, n);
+
+async function getRoom(id) {
+  const { rows } = await q(`select id, launched, launched_at, expires_at from m13_rooms where id = $1`, [id]);
+  if (!rows.length) throw new HttpError(404, ‘Salle introuvable.’);
+  if (new Date(rows[0].expires_at) < new Date()) throw new HttpError(410, ‘Salle expirée.’);
+  return rows[0];
+}
+
+async function handleRoom(req, res) {
+  const url = new URL(req.url, ‘http://x’);
+  if (req.method === ‘GET’) {
+    const id = (url.searchParams.get(‘room’) || ‘’).toUpperCase();
+    if (!id) throw new HttpError(400, ‘room manquant.’);
+    const room = await getRoom(id);
+    const { rows: members } = await q(
+      `select id, prenom, banned, last_ping > now() - interval ‘20 seconds’ as online
+       from m13_room_members where room_id = $1 order by joined_at`, [room.id]);
+    return send(res, 200, {
+      id: room.id, launched: room.launched, launched_at: room.launched_at,
+      members: members.map(m => ({ id: m.id, prenom: m.prenom, online: m.online, banned: m.banned })),
+      online_count: members.filter(m => m.online && !m.banned).length
+    });
+  }
+  const body = await readBody(req);
+  if (body.action === ‘create’) {
+    const u = await requireUser(req);
+    if (u.role !== ‘owner’) throw new HttpError(403, ‘Réservé au compte officiel.’);
+    await q(`delete from m13_rooms where expires_at < now()`);
+    let id, tries = 0;
+    do { id = roomUid(6); tries++; } while (tries < 10 && (await q(‘select 1 from m13_rooms where id=$1’, [id])).rows.length);
+    await q(`insert into m13_rooms (id) values ($1)`, [id]);
+    return send(res, 201, { id });
+  }
+  if (body.action === ‘join’) {
+    const id = clip(body.room, 10).toUpperCase();
+    const prenom = clip(body.prenom, 40);
+    if (!prenom) throw new HttpError(400, ‘Prénom requis.’);
+    const room = await getRoom(id);
+    if (room.launched) throw new HttpError(409, ‘Déjà lancé.’);
+    const { rows: cnt } = await q(`select count(*)::int as n from m13_room_members where room_id=$1 and not banned`, [id]);
+    if (cnt[0].n >= 50) throw new HttpError(429, ‘Salle pleine.’);
+    const token = randomBytes(24).toString(‘hex’);
+    const { rows } = await q(`insert into m13_room_members (room_id, prenom, token) values ($1,$2,$3) returning id`, [id, prenom, token]);
+    return send(res, 201, { member_id: rows[0].id, token });
+  }
+  if (body.action === ‘ping’) {
+    const id = clip(body.room, 10).toUpperCase();
+    const token = clip(body.token, 60);
+    const { rows } = await q(`update m13_room_members set last_ping = now() where room_id=$1 and token=$2 and not banned returning banned`, [id, token]);
+    if (!rows.length) {
+      const { rows: b } = await q(`select banned from m13_room_members where token=$1`, [token]);
+      if (b.length && b[0].banned) return send(res, 200, { banned: true });
+      throw new HttpError(404, ‘Membre introuvable.’);
+    }
+    const room = await getRoom(id);
+    return send(res, 200, { banned: false, launched: room.launched, launched_at: room.launched_at });
+  }
+  if (body.action === ‘launch’) {
+    const u = await requireUser(req);
+    if (u.role !== ‘owner’) throw new HttpError(403, ‘Réservé au compte officiel.’);
+    const id = clip(body.room, 10).toUpperCase();
+    await getRoom(id);
+    await q(`update m13_rooms set launched=true, launched_at=now() where id=$1`, [id]);
+    return send(res, 200, { ok: true });
+  }
+  if (body.action === ‘ban’) {
+    const u = await requireUser(req);
+    if (u.role !== ‘owner’) throw new HttpError(403, ‘Réservé au compte officiel.’);
+    const id = clip(body.room, 10).toUpperCase();
+    const member_id = Number(body.member_id);
+    if (!Number.isInteger(member_id)) throw new HttpError(400, ‘ID invalide.’);
+    await getRoom(id);
+    await q(`update m13_room_members set banned=true where id=$1 and room_id=$2`, [member_id, id]);
+    return send(res, 200, { ok: true });
+  }
+  if (body.action === ‘unlock_all’) {
+    const u = await requireUser(req);
+    if (u.role !== ‘owner’) throw new HttpError(403, ‘Réservé au compte officiel.’);
+    await q(`insert into m13_config (key, value) values (‘tome0_global_unlock’, ‘true’)
+             on conflict (key) do update set value=’true’, set_at=now()`);
+    return send(res, 200, { ok: true });
+  }
+  if (body.action === ‘lock_all’) {
+    const u = await requireUser(req);
+    if (u.role !== ‘owner’) throw new HttpError(403, ‘Réservé au compte officiel.’);
+    await q(`delete from m13_config where key=’tome0_global_unlock’`);
+    return send(res, 200, { ok: true });
+  }
+  throw new HttpError(400, ‘Action inconnue.’);
+}
 
 let BOOK;
 const book = () => (BOOK ||= JSON.parse(readFileSync(new URL('../content/m13/book.json', import.meta.url), 'utf8')));
@@ -29,6 +125,17 @@ function decrypt(blob) {
 }
 
 export default handle(['GET', 'POST'], async (req, res) => {
+  // Déléguer aux routes salle privée
+  const urlCheck = new URL(req.url, 'http://x');
+  if (urlCheck.searchParams.has('room')) return handleRoom(req, res);
+  if (req.method === 'POST') {
+    const bodyPeek = req.body && typeof req.body === 'object' ? req.body : null;
+    const action = bodyPeek?.action;
+    if (['create','join','ping','launch','ban','unlock_all','lock_all'].includes(action)) {
+      return handleRoom(req, res);
+    }
+  }
+
   const B = book(), now = Date.now(), releaseOf = await schedule();
   if (req.method === 'POST') {
     const u = await requireUser(req);
@@ -46,7 +153,9 @@ export default handle(['GET', 'POST'], async (req, res) => {
   const list = B.meta.map((m, i) => { const open = isOwner(u) || releaseOf(i) <= now; return { t: m.t, c: m.c, open, date: releaseOf(i).toISOString(), title: open ? m.title : null, words: open ? m.words : null }; });
   if (!t || !c) {
     const prog = u ? (await q('select tome as t, chap as c, pct, done from m13_progress where user_id = $1', [u.id])).rows : [];
-    return send(res, 200, { chapters: list, progress: prog, user: !!u, next: list.filter(x => !x.open).map(x => x.date).sort()[0] || null });
+    const { rows: cfg } = await q(`select value from m13_config where key='tome0_global_unlock'`);
+    const tome0_unlocked = cfg.length > 0 && cfg[0].value === 'true';
+    return send(res, 200, { chapters: list, progress: prog, user: !!u, next: list.filter(x => !x.open).map(x => x.date).sort()[0] || null, tome0_unlocked });
   }
   const i = B.meta.findIndex(m => m.t === t && m.c === c);
   if (i < 0) throw new HttpError(404, 'Chapitre inconnu.');

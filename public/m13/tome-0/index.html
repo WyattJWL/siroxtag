@@ -228,9 +228,9 @@
   <div class="egg-step" id="step-4">
     <p class="egg-q">Déverrouiller <span class="dash">pour&nbsp;qui</span>&nbsp;?</p>
     <div class="egg-row">
-      <button class="egg-btn clin" data-chaos>Que pour moi</button>
+      <button class="egg-btn clin" data-chaos-solo>Que pour moi</button>
       <button class="egg-btn clin" id="btn-create-room">Créer un lien privé</button>
-      <button class="egg-btn" data-chaos>Pour tout le monde</button>
+      <button class="egg-btn" id="btn-unlock-all">Pour tout le monde</button>
     </div>
     <p class="egg-note">Lien privé → tes amis rejoignent, tu lances toi-même.</p>
   </div>
@@ -604,6 +604,14 @@ function showTeaser() {
 const urlParams = new URL(location.href).searchParams;
 const roomParam = (urlParams.get('room') || '').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,10);
 
+// Si l'admin a activé "Pour tout le monde", chaque visiteur voit le chaos (sauf s'il est en salle privée).
+if (!roomParam) {
+  fetch('/api/m13')
+    .then(r => r.ok ? r.json() : null)
+    .then(d => { if (d && d.tome0_unlocked) startChaos(); })
+    .catch(() => {});
+}
+
 if (roomParam) {
   /* ---- FLUX INVITÉ ---- */
   document.addEventListener('DOMContentLoaded', () => initGuestFlow(roomParam));
@@ -651,9 +659,30 @@ if (roomParam) {
       btn.addEventListener('click', closeOverlay);
     });
 
-    // Chaos solo / tout le monde
-    overlay.querySelectorAll('[data-chaos]').forEach(btn => {
+    // Chaos solo (Que pour moi)
+    overlay.querySelectorAll('[data-chaos-solo]').forEach(btn => {
       btn.addEventListener('click', () => { closeOverlay(); startChaos(); });
+    });
+
+    // Pour tout le monde → unlock global + chaos pour l'admin
+    document.getElementById('btn-unlock-all').addEventListener('click', async () => {
+      const btn = document.getElementById('btn-unlock-all');
+      btn.disabled = true;
+      btn.textContent = 'Activation…';
+      try {
+        await fetch('/api/m13', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-sx': '1' },
+          credentials: 'include',
+          body: JSON.stringify({ action: 'unlock_all' })
+        });
+        closeOverlay();
+        startChaos();
+      } catch (e) {
+        btn.disabled = false;
+        btn.textContent = 'Pour tout le monde';
+        alert('Erreur : ' + e.message);
+      }
     });
 
     // Créer une salle privée
@@ -662,7 +691,7 @@ if (roomParam) {
       btn.disabled = true;
       btn.textContent = 'Création…';
       try {
-        const r = await fetch('/api/m13room', {
+        const r = await fetch('/api/m13', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-sx': '1' },
           credentials: 'include',
@@ -698,7 +727,7 @@ if (roomParam) {
         lbtn.disabled = true;
         lbtn.textContent = 'Lancement…';
         try {
-          await fetch('/api/m13room', {
+          await fetch('/api/m13', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'x-sx': '1' },
             credentials: 'include',
@@ -715,7 +744,7 @@ if (roomParam) {
       };
 
       function refreshMembers() {
-        fetch('/api/m13room?room=' + roomId)
+        fetch('/api/m13?room=' + roomId)
           .then(r => r.json())
           .then(data => {
             document.getElementById('room-online-count').textContent = data.online_count;
@@ -733,7 +762,7 @@ if (roomParam) {
                 b.disabled = true;
                 b.textContent = '…';
                 try {
-                  await fetch('/api/m13room', {
+                  await fetch('/api/m13', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'x-sx': '1' },
                     credentials: 'include',
@@ -784,7 +813,7 @@ function initGuestFlow(roomId) {
     btn.disabled = true;
     errEl.textContent = '';
     try {
-      const r = await fetch('/api/m13room', {
+      const r = await fetch('/api/m13', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-sx': '1' },
         body: JSON.stringify({ action: 'join', room: roomId, prenom })
@@ -810,7 +839,7 @@ function initGuestFlow(roomId) {
 
     let pollInterval = setInterval(async () => {
       try {
-        const r = await fetch('/api/m13room', {
+        const r = await fetch('/api/m13', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-sx': '1' },
           body: JSON.stringify({ action: 'ping', room: roomId, token })
@@ -833,7 +862,7 @@ function initGuestFlow(roomId) {
         }
 
         // Mise à jour du compteur
-        fetch('/api/m13room?room=' + roomId)
+        fetch('/api/m13?room=' + roomId)
           .then(r2 => r2.json())
           .then(d => {
             const n = d.online_count || 0;
