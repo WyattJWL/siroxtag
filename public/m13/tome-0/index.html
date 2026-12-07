@@ -853,6 +853,16 @@ function initGuestFlow(roomId) {
           return;
         }
 
+        // Token périmé (salle supprimée ou ancienne session) → reset pour permettre de rejoindre
+        if (!r.ok && (data.error || '').includes('introuvable')) {
+          clearInterval(pollInterval);
+          try { sessionStorage.removeItem(tokenKey); sessionStorage.removeItem(prenomKey); } catch (e) {}
+          w.style.display = 'none';
+          document.getElementById('guest-join').style.display = '';
+          document.getElementById('guest-error').textContent = 'Session expirée. Entre ton prénom pour rejoindre.';
+          return;
+        }
+
         if (data.launched) {
           clearInterval(pollInterval);
           guestOverlay.classList.remove('on');
