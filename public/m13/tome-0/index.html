@@ -670,7 +670,7 @@ if (roomParam) {
       btn.disabled = true;
       btn.textContent = 'Activation…';
       try {
-        await fetch('/api/m13', {
+        await fetch('/api/m13?room=1', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-sx': '1' },
           credentials: 'include',
@@ -691,7 +691,7 @@ if (roomParam) {
       btn.disabled = true;
       btn.textContent = 'Création…';
       try {
-        const r = await fetch('/api/m13', {
+        const r = await fetch('/api/m13?room=1', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-sx': '1' },
           credentials: 'include',
@@ -727,7 +727,7 @@ if (roomParam) {
         lbtn.disabled = true;
         lbtn.textContent = 'Lancement…';
         try {
-          await fetch('/api/m13', {
+          await fetch('/api/m13?room=1', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'x-sx': '1' },
             credentials: 'include',
@@ -762,7 +762,7 @@ if (roomParam) {
                 b.disabled = true;
                 b.textContent = '…';
                 try {
-                  await fetch('/api/m13', {
+                  await fetch('/api/m13?room=1', {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', 'x-sx': '1' },
                     credentials: 'include',
@@ -813,7 +813,7 @@ function initGuestFlow(roomId) {
     btn.disabled = true;
     errEl.textContent = '';
     try {
-      const r = await fetch('/api/m13', {
+      const r = await fetch('/api/m13?room=1', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'x-sx': '1' },
         body: JSON.stringify({ action: 'join', room: roomId, prenom })
@@ -839,7 +839,7 @@ function initGuestFlow(roomId) {
 
     let pollInterval = setInterval(async () => {
       try {
-        const r = await fetch('/api/m13', {
+        const r = await fetch('/api/m13?room=1', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', 'x-sx': '1' },
           body: JSON.stringify({ action: 'ping', room: roomId, token })

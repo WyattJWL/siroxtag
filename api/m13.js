@@ -125,16 +125,9 @@ function decrypt(blob) {
 }
 
 export default handle(['GET', 'POST'], async (req, res) => {
-  // Déléguer aux routes salle privée
+  // Déléguer aux routes salle privée : détection 100 % par URL, jamais par le body
   const urlCheck = new URL(req.url, 'http://x');
   if (urlCheck.searchParams.has('room')) return handleRoom(req, res);
-  if (req.method === 'POST') {
-    const bodyPeek = req.body && typeof req.body === 'object' ? req.body : null;
-    const action = bodyPeek?.action;
-    if (['create','join','ping','launch','ban','unlock_all','lock_all'].includes(action)) {
-      return handleRoom(req, res);
-    }
-  }
 
   const B = book(), now = Date.now(), releaseOf = await schedule();
   if (req.method === 'POST') {
