@@ -11,153 +11,138 @@
 <link rel="stylesheet" href="/assets/css/extra.css">
 <link rel="stylesheet" href="/m13/m13.css">
 <style>
-.seal{
-  min-height:100svh;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
-  align-items:flex-start;
-  padding:clamp(100px,16vh,180px) var(--pad) clamp(60px,10vh,120px);
-  position:relative;
-  overflow:hidden;
-}
-.seal-bg{
-  position:absolute;
-  inset:0;
-  background:
-    radial-gradient(ellipse 60% 50% at 72% 38%, rgba(169,199,216,.07) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(138,75,46,.06) 0%, transparent 60%);
-  pointer-events:none;
-}
-.seal-line{
-  display:block;
-  width:1px;
-  height:clamp(50px,8vh,90px);
-  background:linear-gradient(var(--clin2),transparent);
-  margin-bottom:32px;
-}
-.seal-pre{
-  font:400 11px/1 var(--mono);
-  letter-spacing:.22em;
-  text-transform:uppercase;
-  color:var(--clin2);
-  margin:0 0 18px;
-}
-.seal-title{
-  margin:0 0 10px;
-  font:800 clamp(52px,12vw,160px)/.85 var(--sans);
-  font-stretch:78%;
-  letter-spacing:-.045em;
-  color:var(--fg);
-}
+/* ——— PAGE SCELLÉE ——— */
+.seal{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(100px,16vh,180px) var(--pad) clamp(60px,10vh,120px);position:relative;overflow:hidden}
+.seal-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 72% 38%,rgba(169,199,216,.07) 0%,transparent 70%),radial-gradient(ellipse 40% 60% at 20% 80%,rgba(138,75,46,.06) 0%,transparent 60%);pointer-events:none}
+.seal-line{display:block;width:1px;height:clamp(50px,8vh,90px);background:linear-gradient(var(--clin2),transparent);margin-bottom:32px}
+.seal-pre{font:400 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--clin2);margin:0 0 18px}
+.seal-title{margin:0 0 10px;font:800 clamp(52px,12vw,160px)/.85 var(--sans);font-stretch:78%;letter-spacing:-.045em;color:var(--fg)}
 .seal-title .dash{color:var(--clin2)}
-.seal-sub{
-  font:400 clamp(18px,2.4vw,28px)/1.3 var(--it);
-  font-style:italic;
-  color:var(--clin);
-  margin:0 0 8px;
-}
-.seal-period{
-  font:400 12px/1 var(--mono);
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:var(--mut);
-  margin:0 0 48px;
-}
-.seal-lock{
-  display:flex;
-  align-items:center;
-  gap:18px;
-  margin-bottom:40px;
-  padding:22px 28px;
-  border:1px solid rgba(169,199,216,.24);
-  background:rgba(169,199,216,.04);
-  max-width:580px;
-  width:100%;
-}
-.seal-lock svg{
-  flex-shrink:0;
-  opacity:.7;
-}
-.seal-lock-txt{
-  flex:1;
-}
-.seal-lock-txt strong{
-  display:block;
-  font:600 11px/1 var(--mono);
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:var(--clin2);
-  margin-bottom:6px;
-}
-.seal-lock-txt p{
-  margin:0;
-  font-size:14px;
-  color:var(--mut);
-  line-height:1.5;
-}
-.countdown{
-  display:flex;
-  gap:clamp(20px,4vw,40px);
-  margin-bottom:48px;
-  flex-wrap:wrap;
-}
-.cd-unit{
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:8px;
-  min-width:64px;
-}
-.cd-num{
-  font:800 clamp(36px,5.5vw,72px)/1 var(--sans);
-  font-stretch:80%;
-  letter-spacing:-.03em;
-  font-variant-numeric:tabular-nums;
-  color:var(--fg);
-  transition:transform .15s var(--ease);
-}
+.seal-sub{font:400 clamp(18px,2.4vw,28px)/1.3 var(--it);font-style:italic;color:var(--clin);margin:0 0 8px}
+.seal-period{font:400 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin:0 0 48px}
+.seal-lock{display:flex;align-items:center;gap:18px;margin-bottom:40px;padding:22px 28px;border:1px solid rgba(169,199,216,.24);background:rgba(169,199,216,.04);max-width:580px;width:100%}
+.seal-lock svg{flex-shrink:0;opacity:.7}
+.seal-lock-txt strong{display:block;font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--clin2);margin-bottom:6px}
+.seal-lock-txt p{margin:0;font-size:14px;color:var(--mut);line-height:1.5}
+.countdown{display:flex;gap:clamp(20px,4vw,40px);margin-bottom:48px;flex-wrap:wrap}
+.cd-unit{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:64px}
+.cd-num{font:800 clamp(36px,5.5vw,72px)/1 var(--sans);font-stretch:80%;letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--fg);transition:transform .15s var(--ease)}
 .cd-unit.tick .cd-num{transform:scaleY(.92)}
-.cd-sep{
-  font:800 clamp(28px,4vw,52px)/1 var(--sans);
-  font-stretch:80%;
-  color:rgba(169,199,216,.3);
-  margin-top:clamp(4px,1vw,10px);
-  user-select:none;
-}
-.cd-label{
-  font:400 10px/1 var(--mono);
-  letter-spacing:.2em;
-  text-transform:uppercase;
-  color:var(--mut);
-}
-.seal-date{
-  font:400 12px/1 var(--mono);
-  letter-spacing:.18em;
-  text-transform:uppercase;
-  color:var(--mut);
-  margin-bottom:30px;
-}
+.cd-sep{font:800 clamp(28px,4vw,52px)/1 var(--sans);font-stretch:80%;color:rgba(169,199,216,.3);margin-top:clamp(4px,1vw,10px);user-select:none}
+.cd-label{font:400 10px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--mut)}
+.seal-date{font:400 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mut);margin-bottom:30px}
 .seal-date span{color:var(--clin2)}
-.seal-hint{
-  max-width:420px;
-  font:400 clamp(15px,1.4vw,17px)/1.65 var(--it);
-  font-style:italic;
-  color:var(--mut);
-  border-left:2px solid rgba(169,199,216,.22);
-  padding-left:18px;
-  margin:0;
-}
-/* état déverrouillé (si date passée) */
+.seal-hint{max-width:420px;font:400 clamp(15px,1.4vw,17px)/1.65 var(--it);font-style:italic;color:var(--mut);border-left:2px solid rgba(169,199,216,.22);padding-left:18px;margin:0}
 .unlocked .seal-lock{border-color:rgba(169,199,216,.5);background:rgba(169,199,216,.08)}
-.unlocked .seal-lock svg{opacity:1;color:var(--clin2)}
-.unlock-msg{display:none;font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--clin2);margin-bottom:30px}
-.unlocked .unlock-msg{display:block}
-.unlocked .seal-hint{color:var(--fg)}
-@media(max-width:600px){
-  .countdown{gap:14px}
-  .seal-lock{padding:16px 18px;gap:12px}
+@media(max-width:600px){.countdown{gap:14px}.seal-lock{padding:16px 18px;gap:12px}}
+
+/* ——— BOUTON ADMIN ——— */
+#admin-egg-btn{
+  position:fixed;bottom:28px;right:28px;z-index:200;
+  font:500 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--clin2);background:transparent;border:1px solid rgba(169,199,216,.3);
+  padding:10px 16px;cursor:pointer;opacity:0;transition:opacity .6s ease;
 }
+#admin-egg-btn.show{opacity:1}
+#admin-egg-btn:hover{background:rgba(169,199,216,.08);border-color:rgba(169,199,216,.6)}
+
+/* ——— OVERLAY DIALOGUE ——— */
+#egg-overlay{
+  position:fixed;inset:0;z-index:300;
+  background:#0D1013;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:var(--pad);
+  opacity:0;pointer-events:none;transition:opacity .5s ease;
+}
+#egg-overlay.on{opacity:1;pointer-events:auto}
+.egg-step{display:none;flex-direction:column;align-items:center;gap:32px;text-align:center;max-width:600px}
+.egg-step.active{display:flex}
+.egg-q{font:800 clamp(32px,5vw,72px)/.9 var(--sans);font-stretch:80%;letter-spacing:-.04em;color:var(--fg)}
+.egg-q .dash{color:var(--clin2)}
+.egg-row{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.egg-btn{height:52px;padding:0 28px;border:1px solid var(--fg);background:transparent;color:var(--fg);font:500 12px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;transition:all .3s var(--ease);position:relative;overflow:hidden}
+.egg-btn::before{content:"";position:absolute;inset:0;background:var(--fg);transform:scaleY(0);transform-origin:bottom;transition:transform .4s var(--ease);z-index:-1}
+.egg-btn:hover{color:var(--bg)}.egg-btn:hover::before{transform:scaleY(1)}
+.egg-btn.clin{border-color:var(--clin2);color:var(--clin2)}
+.egg-btn.clin::before{background:var(--clin2)}
+.egg-btn.clin:hover{color:var(--bg)}
+.egg-note{font:400 13px/1.5 var(--mono);letter-spacing:.12em;color:var(--mut)}
+
+/* ——— CHAOS ——— */
+#chaos{
+  position:fixed;inset:0;z-index:400;
+  background:#0D1013;overflow:hidden;
+  display:none;
+}
+#chaos.on{display:block}
+.chaos-num{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font:800 clamp(140px,30vw,320px)/1 var(--sans);font-stretch:78%;letter-spacing:-.06em;
+  color:rgba(216,233,242,.06);font-variant-numeric:tabular-nums;
+  pointer-events:none;user-select:none;transition:color .3s;
+}
+.chaos-num.red{color:rgba(138,75,46,.2)}
+/* le bus */
+.chaos-bus{
+  position:absolute;bottom:18%;left:-320px;
+  width:280px;
+  animation:bus-ride 8s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes bus-ride{0%{left:-320px}60%{left:50%;transform:translateX(-50%)}80%{left:50%;transform:translateX(-50%) scaleX(1)}100%{left:110%;transform:translateX(0)}}
+/* les skis */
+.chaos-ski{
+  position:absolute;width:70px;opacity:0;
+  animation:ski-fall 1.4s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes ski-fall{0%{opacity:0;transform:rotate(-40deg) translateY(-80px)}30%{opacity:1}100%{opacity:.6;transform:rotate(var(--r,15deg)) translateY(var(--dy,320px))}}
+/* les silhouettes bagarre */
+.chaos-fight{
+  position:absolute;bottom:12%;right:8%;
+  display:flex;gap:-20px;
+  opacity:0;animation:fight-appear 1s ease 3s forwards;
+}
+@keyframes fight-appear{to{opacity:1}}
+.chaos-fig{
+  width:40px;height:80px;
+  animation:fight-anim 0.4s ease-in-out infinite alternate;
+}
+.chaos-fig:nth-child(2){animation-delay:.2s;animation-direction:alternate-reverse}
+/* les mots qui flashent */
+.chaos-word{
+  position:absolute;
+  font:800 clamp(18px,3vw,36px)/1.1 var(--it);font-style:italic;
+  color:rgba(231,227,218,.18);
+  pointer-events:none;user-select:none;
+  opacity:0;animation:word-flash var(--dur,2s) ease var(--delay,0s) infinite;
+}
+@keyframes word-flash{0%,100%{opacity:0}20%,80%{opacity:1}}
+/* inclinaison progressive */
+.chaos-tilt{animation:tilt-page 60s linear forwards}
+@keyframes tilt-page{0%{transform:rotate(0)}50%{transform:rotate(-2deg) scale(1.01)}100%{transform:rotate(0) scale(1)}}
+/* neige de papier */
+.chaos-flake{
+  position:absolute;top:-20px;
+  width:6px;height:6px;background:var(--fg);opacity:.3;border-radius:1px;
+  animation:flake-fall var(--spd,4s) linear var(--dl,0s) infinite;
+}
+@keyframes flake-fall{to{transform:translateY(110vh) rotate(360deg);opacity:0}}
+/* barre de progression en bas */
+.chaos-bar{
+  position:absolute;bottom:0;left:0;height:3px;
+  background:var(--clin2);width:100%;
+  transform-origin:left;animation:bar-drain 60s linear forwards;
+}
+@keyframes bar-drain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* bouton stop en haut à droite */
+#spoil-stop{
+  position:absolute;top:22px;right:22px;z-index:10;
+  font:500 11px/1 var(--mono);letter-spacing:.15em;text-transform:uppercase;
+  background:transparent;border:1px solid rgba(169,199,216,.35);color:var(--clin2);
+  padding:10px 16px;cursor:pointer;opacity:0;
+  animation:appear-btn 1s ease 4s forwards;
+}
+@keyframes appear-btn{to{opacity:1}}
+#spoil-stop:hover{background:rgba(169,199,216,.1)}
 </style>
 </head>
 <body>
@@ -166,6 +151,7 @@
   <nav class="m-nav" aria-label="Navigation"><a href="/m13/#tomes">Les tomes</a><a href="/m13/#chapitres">Lire</a><a href="/">Siroxtag</a></nav>
 </header>
 
+<!-- PAGE SCELLÉE PUBLIQUE -->
 <main>
   <section class="seal" id="seal">
     <div class="seal-bg" aria-hidden="true"></div>
@@ -174,9 +160,8 @@
     <h1 class="seal-title">LE TREIZE<br><span class="dash">FÉVRIER</span></h1>
     <p class="seal-sub">Février 1981 — Décembre 1991</p>
     <p class="seal-period">Avant Luynes · Avant le distributeur · Avant tout</p>
-
     <div class="seal-lock" id="lockBox">
-      <svg width="28" height="36" viewBox="0 0 28 36" fill="none" xmlns="http://www.w3.org/2000/svg" id="lockIcon" aria-hidden="true">
+      <svg width="28" height="36" viewBox="0 0 28 36" fill="none" aria-hidden="true">
         <rect x="1" y="15" width="26" height="20" rx="2" stroke="currentColor" stroke-width="1.6"/>
         <path d="M7 15V9.5a7 7 0 0 1 14 0V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" id="lockShackle"/>
         <circle cx="14" cy="25" r="2.5" fill="currentColor" opacity=".6"/>
@@ -187,10 +172,7 @@
         <p id="lockDesc">Ce tome sera disponible à partir du 11 juillet 2031. Jusqu'alors, il reste fermé.</p>
       </div>
     </div>
-
-    <p class="unlock-msg" id="unlockMsg">— Le sceau est levé —</p>
-
-    <div class="countdown" id="countdown" aria-live="polite" aria-label="Compte à rebours">
+    <div class="countdown" id="countdown" aria-live="polite">
       <div class="cd-unit" id="u-j"><span class="cd-num" id="cd-j">—</span><span class="cd-label">jours</span></div>
       <span class="cd-sep" aria-hidden="true">·</span>
       <div class="cd-unit" id="u-h"><span class="cd-num" id="cd-h">—</span><span class="cd-label">heures</span></div>
@@ -199,15 +181,110 @@
       <span class="cd-sep" aria-hidden="true">·</span>
       <div class="cd-unit" id="u-s"><span class="cd-num" id="cd-s">—</span><span class="cd-label">secondes</span></div>
     </div>
-
     <p class="seal-date">Ouverture le <span>11 juillet 2031</span> à 00 h 00</p>
-
-    <p class="seal-hint" id="hint">
-      Certaines histoires ne peuvent pas commencer avant leur heure.<br>
-      Celle-ci n'a pas encore décidé d'être racontée.
-    </p>
+    <p class="seal-hint" id="hint">Certaines histoires ne peuvent pas commencer avant leur heure.<br>Celle-ci n'a pas encore décidé d'être racontée.</p>
   </section>
 </main>
+
+<!-- BOUTON ADMIN (caché, révélé si owner) -->
+<button id="admin-egg-btn" hidden>Impatient de le lire</button>
+
+<!-- OVERLAY DIALOGUE (admin) -->
+<div id="egg-overlay" aria-modal="true" role="dialog" aria-label="Accès anticipé Tome 0">
+
+  <div class="egg-step active" id="step-1">
+    <p class="egg-q">Tu veux le <span class="dash">lire</span>&nbsp;?</p>
+    <div class="egg-row">
+      <button class="egg-btn clin" data-next="2">Oui</button>
+      <button class="egg-btn" data-close>Non</button>
+    </div>
+  </div>
+
+  <div class="egg-step" id="step-2">
+    <p class="egg-q">Oui&nbsp;?</p>
+    <p class="egg-note">Tu réalises que ce tome sort dans 4 ans.</p>
+    <div class="egg-row">
+      <button class="egg-btn clin" data-next="3">Vraiment</button>
+      <button class="egg-btn" data-close>En fait non</button>
+    </div>
+  </div>
+
+  <div class="egg-step" id="step-3">
+    <p class="egg-q"><span class="dash">Sur</span>&nbsp;?</p>
+    <div class="egg-row">
+      <button class="egg-btn clin" data-next="4">Oui je suis sûr</button>
+      <button class="egg-btn" data-close>Hmm…</button>
+    </div>
+  </div>
+
+  <div class="egg-step" id="step-4">
+    <p class="egg-q">Déverrouiller <span class="dash">pour&nbsp;qui</span>&nbsp;?</p>
+    <div class="egg-row">
+      <button class="egg-btn clin" data-chaos>Que pour moi</button>
+      <button class="egg-btn" data-chaos>Pour tout le monde</button>
+    </div>
+    <p class="egg-note">Les deux mènent au même endroit.</p>
+  </div>
+
+</div>
+
+<!-- CHAOS (60 secondes) -->
+<div id="chaos">
+  <div class="chaos-bar"></div>
+  <button id="spoil-stop">C'est trop pour moi en fait, arrête de me spoil</button>
+  <div class="chaos-num" id="chaos-num">60</div>
+
+  <!-- Le bus de Touraine -->
+  <svg class="chaos-bus" viewBox="0 0 280 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <rect x="4" y="18" width="260" height="68" rx="6" fill="#141A1F" stroke="#A9C7D8" stroke-width="1.4"/>
+    <rect x="4" y="18" width="260" height="22" rx="4" fill="#1A2228"/>
+    <text x="134" y="34" text-anchor="middle" fill="#A9C7D8" font-family="monospace" font-size="10" letter-spacing="2" opacity=".7">TOURAINE · SKI</text>
+    <rect x="22" y="46" width="28" height="20" rx="2" fill="#D8E9F2" opacity=".12" stroke="#A9C7D8" stroke-width="1"/>
+    <rect x="62" y="46" width="28" height="20" rx="2" fill="#D8E9F2" opacity=".12" stroke="#A9C7D8" stroke-width="1"/>
+    <rect x="102" y="46" width="28" height="20" rx="2" fill="#D8E9F2" opacity=".12" stroke="#A9C7D8" stroke-width="1"/>
+    <rect x="142" y="46" width="28" height="20" rx="2" fill="#D8E9F2" opacity=".12" stroke="#A9C7D8" stroke-width="1"/>
+    <rect x="182" y="46" width="28" height="20" rx="2" fill="#D8E9F2" opacity=".12" stroke="#A9C7D8" stroke-width="1"/>
+    <rect x="222" y="46" width="28" height="20" rx="2" fill="#D8E9F2" opacity=".12" stroke="#A9C7D8" stroke-width="1"/>
+    <circle cx="44" cy="90" r="12" fill="#141A1F" stroke="#A9C7D8" stroke-width="1.4"/>
+    <circle cx="44" cy="90" r="6" fill="#A9C7D8" opacity=".3"/>
+    <circle cx="224" cy="90" r="12" fill="#141A1F" stroke="#A9C7D8" stroke-width="1.4"/>
+    <circle cx="224" cy="90" r="6" fill="#A9C7D8" opacity=".3"/>
+    <path d="M4 72h260" stroke="#A9C7D8" stroke-width=".8" opacity=".3"/>
+  </svg>
+
+  <!-- Les silhouettes (Wyatt + Bastien) -->
+  <div class="chaos-fight" aria-hidden="true">
+    <!-- Wyatt -->
+    <svg class="chaos-fig" viewBox="0 0 40 80" fill="none">
+      <circle cx="20" cy="10" r="8" fill="#E7E3DA" opacity=".7"/>
+      <line x1="20" y1="18" x2="20" y2="50" stroke="#E7E3DA" stroke-width="2.5" opacity=".7"/>
+      <line x1="20" y1="28" x2="6" y2="40" stroke="#E7E3DA" stroke-width="2" opacity=".7"/>
+      <line x1="20" y1="28" x2="34" y2="22" stroke="#E7E3DA" stroke-width="2" opacity=".7"/>
+      <line x1="20" y1="50" x2="10" y2="70" stroke="#E7E3DA" stroke-width="2.5" opacity=".7"/>
+      <line x1="20" y1="50" x2="30" y2="70" stroke="#E7E3DA" stroke-width="2.5" opacity=".7"/>
+    </svg>
+    <!-- Bastien (bonnet rouge) -->
+    <svg class="chaos-fig" viewBox="0 0 40 80" fill="none" style="margin-left:-16px">
+      <circle cx="20" cy="10" r="8" fill="#E7E3DA" opacity=".7"/>
+      <rect x="12" y="2" width="16" height="8" rx="2" fill="#8A4B2E" opacity=".9"/>
+      <line x1="20" y1="18" x2="20" y2="50" stroke="#E7E3DA" stroke-width="2.5" opacity=".7"/>
+      <line x1="20" y1="28" x2="34" y2="38" stroke="#E7E3DA" stroke-width="2" opacity=".7"/>
+      <line x1="20" y1="28" x2="6" y2="24" stroke="#E7E3DA" stroke-width="2" opacity=".7"/>
+      <line x1="20" y1="50" x2="10" y2="70" stroke="#E7E3DA" stroke-width="2.5" opacity=".7"/>
+      <line x1="20" y1="50" x2="30" y2="70" stroke="#E7E3DA" stroke-width="2.5" opacity=".7"/>
+      <!-- sang sur le nez -->
+      <path d="M18 15 l2 6" stroke="#8A4B2E" stroke-width="1.5" stroke-linecap="round" opacity=".9"/>
+    </svg>
+  </div>
+
+  <!-- Mots qui flashent -->
+  <span class="chaos-word" style="top:14%;left:8%;--dur:3.2s;--delay:.4s">Touraine</span>
+  <span class="chaos-word" style="top:22%;right:12%;--dur:2.8s;--delay:1.1s;font-size:clamp(14px,2vw,24px)">samedi 7 février 1981</span>
+  <span class="chaos-word" style="top:62%;left:14%;--dur:4s;--delay:.7s">Allez.</span>
+  <span class="chaos-word" style="bottom:28%;right:18%;--dur:3.5s;--delay:2s;font-size:clamp(12px,1.6vw,20px)">— quelque chose dans le moteur —</span>
+  <span class="chaos-word" style="top:38%;left:50%;transform:translateX(-50%);--dur:5s;--delay:3s;text-align:center">il avait peur pour quelqu'un</span>
+  <span class="chaos-word" style="bottom:40%;left:6%;--dur:2.4s;--delay:5s;font-size:clamp(28px,5vw,60px);opacity:.06">LE TREIZE FÉVRIER</span>
+</div>
 
 <footer class="m-foot">
   <a href="/m13/">← PROJECT-M13</a>
@@ -215,59 +292,154 @@
   <span class="mono" style="font-size:11px">© Siroxtag · PROJECT-M13 · tous droits réservés</span>
 </footer>
 
+<script src="/assets/js/compte.js"></script>
 <script src="/assets/js/term.js" data-site="siroxtag" defer></script>
 <script>
 (function () {
+  /* ——— COMPTE À REBOURS PUBLIC ——— */
   const UNLOCK = new Date('2031-07-11T00:00:00');
-
-  const $ = id => document.getElementById(id);
   const pad = n => String(n).padStart(2, '0');
-
-  function tick() {
-    const now = Date.now();
-    const diff = UNLOCK - now;
-
-    if (diff <= 0) {
-      // Déverrouillé
-      document.getElementById('seal').classList.add('unlocked');
-      $('countdown').hidden = true;
-      $('lockLabel').textContent = 'Tome disponible';
-      $('lockDesc').textContent = 'Le sceau est levé. Le Treize Février est maintenant lisible.';
-      $('hint').textContent = 'Certaines histoires attendent leur heure. Celle-ci a décidé de commencer.';
-      document.querySelector('#lockIcon #lockShackle').style.transform = 'translateY(-4px)';
-      return;
-    }
-
-    const totalSec = Math.floor(diff / 1000);
-    const j = Math.floor(totalSec / 86400);
-    const h = Math.floor((totalSec % 86400) / 3600);
-    const m = Math.floor((totalSec % 3600) / 60);
-    const s = totalSec % 60;
-
-    // Mise à jour avec petite animation sur la seconde
-    const prevS = $('cd-s').textContent;
-    $('cd-j').textContent = j;
-    $('cd-h').textContent = pad(h);
-    $('cd-m').textContent = pad(m);
-    $('cd-s').textContent = pad(s);
-
-    if (prevS !== pad(s)) {
-      const unit = document.getElementById('u-s');
-      unit.classList.remove('tick');
-      void unit.offsetWidth;
-      unit.classList.add('tick');
-      setTimeout(() => unit.classList.remove('tick'), 200);
+  function tickPublic() {
+    const diff = UNLOCK - Date.now();
+    if (diff <= 0) { document.getElementById('countdown').hidden = true; return; }
+    const s = Math.floor(diff / 1000);
+    const prevS = document.getElementById('cd-s').textContent;
+    document.getElementById('cd-j').textContent = Math.floor(s / 86400);
+    document.getElementById('cd-h').textContent = pad(Math.floor(s % 86400 / 3600));
+    document.getElementById('cd-m').textContent = pad(Math.floor(s % 3600 / 60));
+    document.getElementById('cd-s').textContent = pad(s % 60);
+    if (prevS !== pad(s % 60)) {
+      const u = document.getElementById('u-s');
+      u.classList.remove('tick'); void u.offsetWidth; u.classList.add('tick');
+      setTimeout(() => u.classList.remove('tick'), 200);
     }
   }
+  tickPublic(); setInterval(tickPublic, 1000);
 
-  tick();
-  setInterval(tick, 1000);
+  /* ——— ADMIN EASTER EGG ——— */
+  addEventListener('DOMContentLoaded', async () => {
+    if (!window.SXA) return;
+    let user;
+    try { user = await SXA.me(); } catch (e) { return; }
+    if (!user || !user.owner) return;
 
-  // Animation d'entrée (réutilise .rv)
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } });
-  }, { threshold: 0.08 });
-  document.querySelectorAll('.rv').forEach(el => observer.observe(el));
+    // Révéler le bouton discret
+    const eggBtn = document.getElementById('admin-egg-btn');
+    eggBtn.removeAttribute('hidden');
+    setTimeout(() => eggBtn.classList.add('show'), 800);
+
+    const overlay = document.getElementById('egg-overlay');
+
+    function showStep(id) {
+      document.querySelectorAll('.egg-step').forEach(s => s.classList.remove('active'));
+      const el = document.getElementById('step-' + id);
+      if (el) el.classList.add('active');
+    }
+
+    function openOverlay() {
+      showStep(1);
+      overlay.classList.add('on');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOverlay() {
+      overlay.classList.remove('on');
+      document.body.style.overflow = '';
+      showStep(1);
+    }
+
+    eggBtn.addEventListener('click', openOverlay);
+
+    overlay.querySelectorAll('[data-next]').forEach(btn => {
+      btn.addEventListener('click', () => showStep(btn.dataset.next));
+    });
+    overlay.querySelectorAll('[data-close]').forEach(btn => {
+      btn.addEventListener('click', closeOverlay);
+    });
+
+    // Boutons chaos (pour toi / pour tout le monde)
+    overlay.querySelectorAll('[data-chaos]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        closeOverlay();
+        startChaos();
+      });
+    });
+
+    /* ——— CHAOS ——— */
+    function startChaos() {
+      const chaos = document.getElementById('chaos');
+      chaos.classList.add('on');
+      document.body.style.overflow = 'hidden';
+
+      // Flocons de papier
+      for (let i = 0; i < 28; i++) {
+        const f = document.createElement('div');
+        f.className = 'chaos-flake';
+        f.style.cssText = `left:${Math.random()*100}%;--spd:${3+Math.random()*5}s;--dl:${Math.random()*6}s;width:${4+Math.random()*8}px;height:${4+Math.random()*8}px`;
+        chaos.appendChild(f);
+      }
+
+      // Skis qui tombent
+      const skiPaths = [
+        'M4 2 L8 60 M6 2 L10 60',
+        'M2 2 L10 55 M4 2 L12 55',
+        'M0 5 L14 50'
+      ];
+      for (let i = 0; i < 7; i++) {
+        const ski = document.createElement('div');
+        ski.className = 'chaos-ski';
+        ski.style.cssText = `left:${5+Math.random()*90}%;top:${-20+Math.random()*10}%;--r:${-30+Math.random()*80}deg;--dy:${250+Math.random()*200}px;animation-delay:${Math.random()*6}s;animation-duration:${1.2+Math.random()*.8}s`;
+        const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+        svg.setAttribute('viewBox','0 0 16 64');
+        svg.setAttribute('fill','none');
+        svg.style.cssText='width:100%;height:70px';
+        const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+        path.setAttribute('d', skiPaths[i%3]);
+        path.setAttribute('stroke','#A9C7D8');
+        path.setAttribute('stroke-width','2');
+        path.setAttribute('stroke-linecap','round');
+        svg.appendChild(path);
+        ski.appendChild(svg);
+        chaos.appendChild(ski);
+      }
+
+      // Countdown 60 → 0
+      const numEl = document.getElementById('chaos-num');
+      let remaining = 60;
+      numEl.textContent = remaining;
+      const timer = setInterval(() => {
+        remaining--;
+        numEl.textContent = remaining;
+        if (remaining <= 15) numEl.classList.add('red');
+        if (remaining <= 0) {
+          clearInterval(timer);
+          endChaos();
+        }
+      }, 1000);
+
+      // Bouton stop
+      document.getElementById('spoil-stop').addEventListener('click', () => {
+        clearInterval(timer);
+        endChaos();
+      });
+
+      function endChaos() {
+        // Transition : on ferme le chaos et on reverouille
+        numEl.style.transition = 'opacity .8s';
+        numEl.style.opacity = '0';
+        setTimeout(() => {
+          chaos.classList.remove('on');
+          // Nettoyer les éléments ajoutés dynamiquement
+          chaos.querySelectorAll('.chaos-flake,.chaos-ski').forEach(el => el.remove());
+          document.body.style.overflow = '';
+          // Petit toast
+          if (window.SX) window.SX.toast('Le sceau a tenu. Pour l\'instant.');
+          // Remettre le bouton
+          eggBtn.classList.add('show');
+        }, 900);
+      }
+    }
+  });
 })();
 </script>
 </body>
