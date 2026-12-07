@@ -7,7 +7,7 @@
   "functions": {
     "api/**/*.js": {
       "maxDuration": 25,
-      "includeFiles": "{db/schema.sql,content/m13/book.json}"
+      "includeFiles": "{db/schema.sql,content/m13/book.json,content/m13/book-t0.json}"
     }
   },
   "headers": [

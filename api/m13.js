@@ -105,6 +105,33 @@ async function handleRoom(req, res) {
 
 let BOOK;
 const book = () => (BOOK ||= JSON.parse(readFileSync(new URL('../content/m13/book.json', import.meta.url), 'utf8')));
+
+/* ===================== TOME 0 (sans compte) ===================== */
+let BOOK0;
+const book0 = () => (BOOK0 ||= JSON.parse(readFileSync(new URL('../content/m13/book-t0.json', import.meta.url), 'utf8')));
+
+function decryptT0(blob) {
+  const key = Buffer.from(process.env.M13_KEY_T0 || '', 'base64url');
+  if (key.length !== 32) throw new HttpError(503, "Le tome 0 n'est pas encore configuré.");
+  const [iv, tag, e] = String(blob).split('.').map(x => Buffer.from(x, 'base64url'));
+  const d = createDecipheriv('aes-256-gcm', key, iv); d.setAuthTag(tag);
+  return JSON.parse(Buffer.concat([d.update(e), d.final()]).toString('utf8'));
+}
+
+async function handleT0(req, res) {
+  const url = new URL(req.url, 'http://x');
+  const B0 = book0();
+  const c = Number(url.searchParams.get('c'));
+  if (!c) return send(res, 200, { chapters: B0.meta.map(m => ({ c: m.c, title: m.title, words: m.words })) });
+  const i = B0.meta.findIndex(m => m.c === c);
+  if (i < 0) throw new HttpError(404, 'Chapitre inconnu.');
+  const paras = decryptT0(B0.data['0-' + c]);
+  return send(res, 200, {
+    c, title: B0.meta[i].title, paras,
+    prev: i > 0 ? { c: B0.meta[i - 1].c, title: B0.meta[i - 1].title } : null,
+    next: i + 1 < B0.meta.length ? { c: B0.meta[i + 1].c, title: B0.meta[i + 1].title } : null
+  });
+}
 // premier chapitre : jeudi 26 novembre 2026, 7 h (heure de Paris), puis un chapitre par semaine
 const WEEK = 7 * 86400e3;
 // dates de sortie : date de départ (réglée dans l'admin, sinon M13_START) + une semaine par chapitre, sauf date précise choisie dans l'admin
@@ -128,6 +155,7 @@ export default handle(['GET', 'POST'], async (req, res) => {
   // Déléguer aux routes salle privée : détection 100 % par URL, jamais par le body
   const urlCheck = new URL(req.url, 'http://x');
   if (urlCheck.searchParams.has('room')) return handleRoom(req, res);
+  if (urlCheck.searchParams.has('t0')) return handleT0(req, res);
 
   const B = book(), now = Date.now(), releaseOf = await schedule();
   if (req.method === 'POST') {
