@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tome 0 — PROJECT-M13</title>
+<meta name="description" content="PROJECT-M13 Tome 0 — LE TREIZE FÉVRIER. Disponible le 11 juillet 2031.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0D1013">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/extra.css">
+<link rel="stylesheet" href="/m13/m13.css">
+<style>
+.seal{
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+  padding:clamp(100px,16vh,180px) var(--pad) clamp(60px,10vh,120px);
+  position:relative;
+  overflow:hidden;
+}
+.seal-bg{
+  position:absolute;
+  inset:0;
+  background:
+    radial-gradient(ellipse 60% 50% at 72% 38%, rgba(169,199,216,.07) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 60% at 20% 80%, rgba(138,75,46,.06) 0%, transparent 60%);
+  pointer-events:none;
+}
+.seal-line{
+  display:block;
+  width:1px;
+  height:clamp(50px,8vh,90px);
+  background:linear-gradient(var(--clin2),transparent);
+  margin-bottom:32px;
+}
+.seal-pre{
+  font:400 11px/1 var(--mono);
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--clin2);
+  margin:0 0 18px;
+}
+.seal-title{
+  margin:0 0 10px;
+  font:800 clamp(52px,12vw,160px)/.85 var(--sans);
+  font-stretch:78%;
+  letter-spacing:-.045em;
+  color:var(--fg);
+}
+.seal-title .dash{color:var(--clin2)}
+.seal-sub{
+  font:400 clamp(18px,2.4vw,28px)/1.3 var(--it);
+  font-style:italic;
+  color:var(--clin);
+  margin:0 0 8px;
+}
+.seal-period{
+  font:400 12px/1 var(--mono);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--mut);
+  margin:0 0 48px;
+}
+.seal-lock{
+  display:flex;
+  align-items:center;
+  gap:18px;
+  margin-bottom:40px;
+  padding:22px 28px;
+  border:1px solid rgba(169,199,216,.24);
+  background:rgba(169,199,216,.04);
+  max-width:580px;
+  width:100%;
+}
+.seal-lock svg{
+  flex-shrink:0;
+  opacity:.7;
+}
+.seal-lock-txt{
+  flex:1;
+}
+.seal-lock-txt strong{
+  display:block;
+  font:600 11px/1 var(--mono);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--clin2);
+  margin-bottom:6px;
+}
+.seal-lock-txt p{
+  margin:0;
+  font-size:14px;
+  color:var(--mut);
+  line-height:1.5;
+}
+.countdown{
+  display:flex;
+  gap:clamp(20px,4vw,40px);
+  margin-bottom:48px;
+  flex-wrap:wrap;
+}
+.cd-unit{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  min-width:64px;
+}
+.cd-num{
+  font:800 clamp(36px,5.5vw,72px)/1 var(--sans);
+  font-stretch:80%;
+  letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums;
+  color:var(--fg);
+  transition:transform .15s var(--ease);
+}
+.cd-unit.tick .cd-num{transform:scaleY(.92)}
+.cd-sep{
+  font:800 clamp(28px,4vw,52px)/1 var(--sans);
+  font-stretch:80%;
+  color:rgba(169,199,216,.3);
+  margin-top:clamp(4px,1vw,10px);
+  user-select:none;
+}
+.cd-label{
+  font:400 10px/1 var(--mono);
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--mut);
+}
+.seal-date{
+  font:400 12px/1 var(--mono);
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:var(--mut);
+  margin-bottom:30px;
+}
+.seal-date span{color:var(--clin2)}
+.seal-hint{
+  max-width:420px;
+  font:400 clamp(15px,1.4vw,17px)/1.65 var(--it);
+  font-style:italic;
+  color:var(--mut);
+  border-left:2px solid rgba(169,199,216,.22);
+  padding-left:18px;
+  margin:0;
+}
+/* état déverrouillé (si date passée) */
+.unlocked .seal-lock{border-color:rgba(169,199,216,.5);background:rgba(169,199,216,.08)}
+.unlocked .seal-lock svg{opacity:1;color:var(--clin2)}
+.unlock-msg{display:none;font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--clin2);margin-bottom:30px}
+.unlocked .unlock-msg{display:block}
+.unlocked .seal-hint{color:var(--fg)}
+@media(max-width:600px){
+  .countdown{gap:14px}
+  .seal-lock{padding:16px 18px;gap:12px}
+}
+</style>
+</head>
+<body>
+<header class="m-top">
+  <a class="m-logo" href="/m13/">PROJECT-M13<b>SAGA</b></a>
+  <nav class="m-nav" aria-label="Navigation"><a href="/m13/#tomes">Les tomes</a><a href="/m13/#chapitres">Lire</a><a href="/">Siroxtag</a></nav>
+</header>
+
+<main>
+  <section class="seal" id="seal">
+    <div class="seal-bg" aria-hidden="true"></div>
+    <span class="seal-line" aria-hidden="true"></span>
+    <p class="seal-pre">PROJECT-M13 · Tome 0 · Préquelle</p>
+    <h1 class="seal-title">LE TREIZE<br><span class="dash">FÉVRIER</span></h1>
+    <p class="seal-sub">Février 1981 — Décembre 1991</p>
+    <p class="seal-period">Avant Luynes · Avant le distributeur · Avant tout</p>
+
+    <div class="seal-lock" id="lockBox">
+      <svg width="28" height="36" viewBox="0 0 28 36" fill="none" xmlns="http://www.w3.org/2000/svg" id="lockIcon" aria-hidden="true">
+        <rect x="1" y="15" width="26" height="20" rx="2" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M7 15V9.5a7 7 0 0 1 14 0V15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" id="lockShackle"/>
+        <circle cx="14" cy="25" r="2.5" fill="currentColor" opacity=".6"/>
+        <line x1="14" y1="27.5" x2="14" y2="30.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <div class="seal-lock-txt">
+        <strong id="lockLabel">Tome scellé</strong>
+        <p id="lockDesc">Ce tome sera disponible à partir du 11 juillet 2031. Jusqu'alors, il reste fermé.</p>
+      </div>
+    </div>
+
+    <p class="unlock-msg" id="unlockMsg">— Le sceau est levé —</p>
+
+    <div class="countdown" id="countdown" aria-live="polite" aria-label="Compte à rebours">
+      <div class="cd-unit" id="u-j"><span class="cd-num" id="cd-j">—</span><span class="cd-label">jours</span></div>
+      <span class="cd-sep" aria-hidden="true">·</span>
+      <div class="cd-unit" id="u-h"><span class="cd-num" id="cd-h">—</span><span class="cd-label">heures</span></div>
+      <span class="cd-sep" aria-hidden="true">·</span>
+      <div class="cd-unit" id="u-m"><span class="cd-num" id="cd-m">—</span><span class="cd-label">minutes</span></div>
+      <span class="cd-sep" aria-hidden="true">·</span>
+      <div class="cd-unit" id="u-s"><span class="cd-num" id="cd-s">—</span><span class="cd-label">secondes</span></div>
+    </div>
+
+    <p class="seal-date">Ouverture le <span>11 juillet 2031</span> à 00 h 00</p>
+
+    <p class="seal-hint" id="hint">
+      Certaines histoires ne peuvent pas commencer avant leur heure.<br>
+      Celle-ci n'a pas encore décidé d'être racontée.
+    </p>
+  </section>
+</main>
+
+<footer class="m-foot">
+  <a href="/m13/">← PROJECT-M13</a>
+  <span style="display:flex;gap:20px;flex-wrap:wrap"><a href="/conditions/">Conditions</a><a href="/confidentialite/">Confidentialité</a><a href="/mentions-legales/">Mentions légales</a></span>
+  <span class="mono" style="font-size:11px">© Siroxtag · PROJECT-M13 · tous droits réservés</span>
+</footer>
+
+<script src="/assets/js/term.js" data-site="siroxtag" defer></script>
+<script>
+(function () {
+  const UNLOCK = new Date('2031-07-11T00:00:00');
+
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2, '0');
+
+  function tick() {
+    const now = Date.now();
+    const diff = UNLOCK - now;
+
+    if (diff <= 0) {
+      // Déverrouillé
+      document.getElementById('seal').classList.add('unlocked');
+      $('countdown').hidden = true;
+      $('lockLabel').textContent = 'Tome disponible';
+      $('lockDesc').textContent = 'Le sceau est levé. Le Treize Février est maintenant lisible.';
+      $('hint').textContent = 'Certaines histoires attendent leur heure. Celle-ci a décidé de commencer.';
+      document.querySelector('#lockIcon #lockShackle').style.transform = 'translateY(-4px)';
+      return;
+    }
+
+    const totalSec = Math.floor(diff / 1000);
+    const j = Math.floor(totalSec / 86400);
+    const h = Math.floor((totalSec % 86400) / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+
+    // Mise à jour avec petite animation sur la seconde
+    const prevS = $('cd-s').textContent;
+    $('cd-j').textContent = j;
+    $('cd-h').textContent = pad(h);
+    $('cd-m').textContent = pad(m);
+    $('cd-s').textContent = pad(s);
+
+    if (prevS !== pad(s)) {
+      const unit = document.getElementById('u-s');
+      unit.classList.remove('tick');
+      void unit.offsetWidth;
+      unit.classList.add('tick');
+      setTimeout(() => unit.classList.remove('tick'), 200);
+    }
+  }
+
+  tick();
+  setInterval(tick, 1000);
+
+  // Animation d'entrée (réutilise .rv)
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.rv').forEach(el => observer.observe(el));
+})();
+</script>
+</body>
+</html>
