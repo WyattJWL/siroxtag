@@ -702,7 +702,8 @@ async function openT0Chapter(c) {
   const art = document.getElementById('t0-article');
   art.innerHTML = '<p class="mono" style="color:var(--mut)">Ouverture…</p>';
   try {
-    const r = await fetch('/api/m13?t0=1&c=' + c, { credentials: 'same-origin' });
+    let t0tok; try { t0tok = sessionStorage.getItem('sx-t0-gate') || ''; } catch (e) { t0tok = ''; }
+    const r = await fetch('/api/m13?t0=1&c=' + c, { credentials: 'same-origin', headers: t0tok ? { 'x-t0-token': t0tok } : {} });
     const d = await r.json();
     if (!r.ok) throw new Error(d.error || 'Erreur');
     art.innerHTML = `<h3>${escHtml(d.title)}</h3>` +
@@ -752,7 +753,12 @@ const roomParam = (urlParams.get('room') || '').toUpperCase().replace(/[^A-Z0-9]
 if (!roomParam) {
   fetch('/api/m13')
     .then(r => r.ok ? r.json() : null)
-    .then(d => { if (d && d.tome0_unlocked) startChaos(); })
+    .then(d => {
+      if (d && d.tome0_unlocked) {
+        try { if (d.t0_token) sessionStorage.setItem('sx-t0-gate', d.t0_token); } catch (e) {}
+        startChaos();
+      }
+    })
     .catch(() => {});
 }
 
@@ -1009,6 +1015,7 @@ function initGuestFlow(roomId) {
 
         if (data.launched) {
           clearInterval(pollInterval);
+          try { if (data.t0_token) sessionStorage.setItem('sx-t0-gate', data.t0_token); } catch (e) {}
           guestOverlay.classList.remove('on');
           document.body.style.overflow = '';
           startChaos();

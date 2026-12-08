@@ -5,8 +5,37 @@
 // POST {t,c,pct,done}          : progression chapitre
 // POST {action:'create'|...}   : actions salle privée
 import { readFileSync } from 'node:fs';
-import { createDecipheriv, randomBytes } from 'node:crypto';
-import { handle, readBody, send, q, HttpError, currentUser, requireUser, limit } from './_lib/core.js';
+import { createDecipheriv, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import { handle, readBody, send, q, HttpError, currentUser, requireUser, limit, clientIp } from './_lib/core.js';
+
+const isOwner = u => !!u && u.role === 'owner';
+
+/* ===================== JETON D'ACCÈS TOME 0 (sans état, anti-skip) =====================
+   Prouve que le compte à rebours du chaos a eu le temps de s'écouler, sans table SQL ni
+   cookie : signé par HMAC à partir de M13_KEY_T0 (domaine séparé de l'AES utilisé pour
+   le contenu). Un visiteur owner authentifié saute directement cette vérification. */
+const T0_ANTI_SKIP_MS = 55000;
+function t0GateKey() {
+  const key = Buffer.from(process.env.M13_KEY_T0 || '', 'base64url');
+  if (key.length !== 32) return null;
+  return createHmac('sha256', key).update('t0-gate-v1').digest();
+}
+function signT0Gate(payload) {
+  const gk = t0GateKey();
+  if (!gk) return null;
+  const body = Buffer.from(JSON.stringify(payload)).toString('base64url');
+  return body + '.' + createHmac('sha256', gk).update(body).digest('base64url');
+}
+function verifyT0Gate(token) {
+  const gk = t0GateKey();
+  if (!gk || !token) return null;
+  const [body, mac] = String(token).split('.');
+  if (!body || !mac) return null;
+  const expected = createHmac('sha256', gk).update(body).digest('base64url');
+  const a = Buffer.from(expected), b = Buffer.from(mac);
+  if (a.length !== b.length || !timingSafeEqual(a, b)) return null;
+  try { return JSON.parse(Buffer.from(body, 'base64url').toString('utf8')); } catch { return null; }
+}
 
 /* ===================== SALLES PRIVÉES ===================== */
 const ROOM_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -32,7 +61,8 @@ async function handleRoom(req, res) {
     return send(res, 200, {
       id: room.id, launched: room.launched, launched_at: room.launched_at,
       members: members.map(m => ({ id: m.id, prenom: m.prenom, online: m.online, banned: m.banned })),
-      online_count: members.filter(m => m.online && !m.banned).length
+      online_count: members.filter(m => m.online && !m.banned).length,
+      t0_token: room.launched ? signT0Gate({ kind: 'room', room: room.id, iat: new Date(room.launched_at).getTime() }) : null
     });
   }
   const body = await readBody(req);
@@ -67,7 +97,10 @@ async function handleRoom(req, res) {
       throw new HttpError(404, 'Membre introuvable.');
     }
     const room = await getRoom(id);
-    return send(res, 200, { banned: false, launched: room.launched, launched_at: room.launched_at });
+    return send(res, 200, {
+      banned: false, launched: room.launched, launched_at: room.launched_at,
+      t0_token: room.launched ? signT0Gate({ kind: 'room', room: room.id, iat: new Date(room.launched_at).getTime() }) : null
+    });
   }
   if (body.action === 'launch') {
     const u = await requireUser(req);
@@ -144,6 +177,20 @@ async function handleT0(req, res) {
   });
   const i = B0.meta.findIndex(m => m.c === c);
   if (i < 0) throw new HttpError(404, 'Chapitre inconnu.');
+  if (!isOwner(u)) {
+    await limit('t0read:' + clientIp(req), 60, 60);
+    const gate = verifyT0Gate(req.headers['x-t0-token']);
+    if (!gate || Date.now() - Number(gate.iat) < T0_ANTI_SKIP_MS) throw new HttpError(403, 'Accès verrouillé : termine le compte à rebours.');
+    if (gate.kind === 'global') {
+      const { rows: cfg } = await q(`select value from m13_config where key='tome0_global_unlock'`);
+      if (!(cfg.length && cfg[0].value === 'true')) throw new HttpError(403, 'Déverrouillage global désactivé.');
+    } else if (gate.kind === 'room') {
+      const room = await getRoom(String(gate.room || '')).catch(() => null);
+      if (!room || !room.launched) throw new HttpError(403, 'Salle non lancée.');
+    } else {
+      throw new HttpError(403, 'Jeton invalide.');
+    }
+  }
   const paras = decryptT0(B0.data['0-' + c]);
   return send(res, 200, {
     c, title: B0.meta[i].title, paras, progress: progMap[c] || null,
@@ -160,7 +207,6 @@ async function schedule() {
   const o = Object.fromEntries(ov.rows.map(r => [r.tome + '-' + r.chap, new Date(r.release_at).getTime()]));
   return i => { const m = book().meta[i]; return new Date(o[m.t + '-' + m.c] ?? start + i * WEEK); };
 }
-const isOwner = u => !!u && u.role === 'owner';
 
 function decrypt(blob) {
   const key = Buffer.from(process.env.M13_KEY || '', 'base64url');
@@ -195,7 +241,10 @@ export default handle(['GET', 'POST'], async (req, res) => {
     const prog = u ? (await q('select tome as t, chap as c, pct, done from m13_progress where user_id = $1', [u.id])).rows : [];
     const { rows: cfg } = await q(`select value from m13_config where key='tome0_global_unlock'`);
     const tome0_unlocked = cfg.length > 0 && cfg[0].value === 'true';
-    return send(res, 200, { chapters: list, progress: prog, user: !!u, next: list.filter(x => !x.open).map(x => x.date).sort()[0] || null, tome0_unlocked });
+    return send(res, 200, {
+      chapters: list, progress: prog, user: !!u, next: list.filter(x => !x.open).map(x => x.date).sort()[0] || null, tome0_unlocked,
+      t0_token: tome0_unlocked ? signT0Gate({ kind: 'global', iat: Date.now() }) : null
+    });
   }
   const i = B.meta.findIndex(m => m.t === t && m.c === c);
   if (i < 0) throw new HttpError(404, 'Chapitre inconnu.');
