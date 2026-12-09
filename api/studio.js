@@ -89,6 +89,13 @@ export default handle(['GET', 'PUT', 'POST'], async (req, res) => {
       if (!rows[0]) throw new HttpError(404, 'Compte introuvable (le compte officiel ne peut pas être supprimé).');
       return send(res, 200, { ok: true });
     }
+    if (a === 'user-role') {
+      const p = clip(b.pseudo, 40);
+      const role = b.role === 'modo' ? 'modo' : '';
+      const { rows } = await q("update users set role = $2 where lower(pseudo) = lower($1) and role <> 'owner' returning pseudo, role", [p, role]);
+      if (!rows[0]) throw new HttpError(404, 'Compte introuvable (le compte officiel ne peut pas être modifié).');
+      return send(res, 200, { ok: true, role: rows[0].role });
+    }
     throw new HttpError(400, 'Action inconnue.');
   }
   const u = await requireUser(req);
