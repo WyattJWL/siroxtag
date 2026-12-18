@@ -255,6 +255,7 @@ def build(cfg, arts):
 <script src="/assets/wiki/wiki.js" defer></script>
 {'<script src="/perso/term-perso.js" defer></script>' if cfg["key"] == "perso" else ""}
 <script src="/assets/js/term.js" data-site="{cfg["site"]}" defer></script>
+<script src="/assets/js/seasons.js" defer></script>
 </body>
 </html>
 '''
