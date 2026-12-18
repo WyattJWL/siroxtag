@@ -1,5 +1,5 @@
-/* Noël sur Siroxtag : du 15 au 26 décembre (aperçu avec ?noel=1).
-   Neige, bonnet sur le logo, calendrier de l’Avent (15 → 24), compte à rebours, feu d’artifice le 24 au soir et le 25.
+/* Noël sur Siroxtag : du 1er au 26 décembre (aperçu avec ?noel=1).
+   Neige, bonnet sur le logo, calendrier de l’Avent (1er → 24), compte à rebours, feu d’artifice le 24 au soir et le 25.
    Chargé automatiquement par le terminal (term.js). Réglages gardés dans le navigateur : sx-noel-off, sx-avent. */
 (() => {
   'use strict';
@@ -72,8 +72,8 @@ body:has(.cc.show) .sxn-chip,body:has(.cc.show) .sxn-pane{opacity:0;pointer-even
   }
   const unhat = () => document.querySelectorAll('.sxn-hat').forEach(h => h.remove());
 
-  /* le calendrier de l’Avent : une case par jour, du 15 au 24 décembre */
-  const DAYS = {
+  /* le calendrier de l’Avent : une case par jour, du 1er au 24 décembre */
+  let DAYS = {
     15: ['Astuce de créateur', 'Les deux premières secondes font tout. Teste ton accroche dans le Studio : il la note sur 100.', '/studio/#/accroches', 'Tester mon accroche'],
     16: ['Blague de Noël', 'Pourquoi le Père Noël code en JavaScript ? Parce qu’il adore les objets… et qu’il n’a jamais fini de les livrer en asynchrone.', null],
     17: ['Il pleut sur Luynes', 'Même en décembre. Le chapitre suivant de PROJECT-M13 sort un jeudi, à 7 h.', '/m13/', 'Ouvrir la saga'],
@@ -85,6 +85,7 @@ body:has(.cc.show) .sxn-chip,body:has(.cc.show) .sxn-pane{opacity:0;pointer-even
     23: ['Une lecture au coin du feu', 'Un article au hasard de l’encyclopédie Siroxtagpédia.', '/wiki/?hasard', 'Au hasard'],
     24: ['Joyeux réveillon', 'Merci d’être passé tout le mois. Ce soir, regarde le ciel du site à partir de 18 h.', null]
   };
+  { const dl = document.createElement('script'); dl.src = '/assets/js/avent-data.js'; dl.onload = () => { if (window.SX_AVENT_DAYS) DAYS = window.SX_AVENT_DAYS; }; document.head.appendChild(dl); }
   const opened = () => get('sx-avent', []);
   const today = () => { const d = now(); return d.getMonth() === 11 ? d.getDate() : 0; };
   const countdown = () => {
@@ -100,10 +101,10 @@ body:has(.cc.show) .sxn-chip,body:has(.cc.show) .sxn-pane{opacity:0;pointer-even
   const drawChip = () => { chip.innerHTML = tree + `<span>${countdown() || 'Bonnes fêtes'}</span>`; };
   function drawPane(msg) {
     const t = today(), o = opened();
-    pane.innerHTML = `<h3>Le calendrier de l’Avent${preview ? ' <small style="font:500 12px system-ui;color:#E6AA28">aperçu</small>' : ''}</h3><p class="sub">Une case par jour, du 15 au 24 décembre. ${countdown().replace(/<\/?b>/g, '')}</p>
+    pane.innerHTML = `<h3>Le calendrier de l’Avent${preview ? ' <small style="font:500 12px system-ui;color:#E6AA28">aperçu</small>' : ''}</h3><p class="sub">Une case par jour, du 1er au 24 décembre. <a href="/avent/" style="color:inherit">Voir en grand</a>. ${countdown().replace(/<\/?b>/g, '')}</p>
       <div class="sxn-doors">${Object.keys(DAYS).map(Number).map(d => `<button type="button" class="sxn-door${o.includes(d) ? ' open' : ''}${d === t && !o.includes(d) ? ' today' : ''}" data-d="${d}" ${d > t ? 'disabled' : ''} aria-label="Case du ${d} décembre${d > t ? ', pas encore' : ''}">${d}</button>`).join('')}</div>
       <div class="sxn-msg" aria-live="polite">${msg || (t > 24 ? '<b>Joyeux Noël !</b> Merci d’être là. On se retrouve en janvier pour la suite.' : 'Ouvre la case du jour.')}</div>
-      <div class="sxn-tools"><span>${o.length}/10 ouvertes</span><button type="button" data-snow>${snowOff ? 'Remettre la neige' : 'Couper la neige'}</button></div>`;
+      <div class="sxn-tools"><span>${o.length}/24 ouvertes</span><button type="button" data-snow>${snowOff ? 'Remettre la neige' : 'Couper la neige'}</button></div>`;
   }
   const openPane = on => { pane.classList.toggle('on', on); chip.setAttribute('aria-expanded', String(on)); if (on) drawPane(); };
   chip.onclick = () => openPane(!pane.classList.contains('on'));
@@ -114,7 +115,7 @@ body:has(.cc.show) .sxn-chip,body:has(.cc.show) .sxn-pane{opacity:0;pointer-even
     const d = +b.dataset.d, o = opened(); if (!o.includes(d)) { o.push(d); set('sx-avent', o); }
     const [title, text, link, label] = DAYS[d];
     drawPane(`<b>${d} décembre · ${esc(title)}</b><br>${esc(text)}${link ? `<br><a href="${esc(link)}">${esc(label)} →</a>` : ''}`);
-    if (window.SX) { window.SX.ach('noel'); if (opened().length >= 10) window.SX.ach('avent'); if (d === 24) window.SX.confettis(); }
+    if (window.SX) { window.SX.ach('noel'); if (opened().length >= 24) window.SX.ach('avent'); if (d === 24) window.SX.confettis(); }
   });
   addEventListener('keydown', ev => { if (ev.key === 'Escape') openPane(false); });
   document.addEventListener('click', ev => { if (pane.classList.contains('on') && !pane.contains(ev.target) && !chip.contains(ev.target)) openPane(false); });

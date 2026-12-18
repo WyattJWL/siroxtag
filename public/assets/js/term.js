@@ -234,7 +234,7 @@
     noel: { d: 'le compte à rebours de Noël', f: () => { const d = new Date(), x = new Date(d.getFullYear(), 11, 25), s = Math.floor((x - d) / 1000);
       print('<span class="tm-y">        ★\n       /|\\\n      /*|o\\\n     /o*|*o\\\n    /*o*|o*o\\\n   /o*o*|*o*o\\\n         |</span>');
       say(s > 0 ? `Noël dans ${Math.floor(s / 86400)} j ${Math.floor(s % 86400 / 3600)} h ${Math.floor(s % 3600 / 60)} min.` : (d.getMonth() === 11 && d.getDate() <= 26 ? 'Joyeux Noël !' : 'Noël est passé. Rendez-vous en décembre prochain.'));
-      if (window.SX_NOEL) { window.SX_NOEL.fireworks(); ach('noel'); } else say('Le mode Noël arrive le 15 décembre. Aperçu : ajoute ?noel=1 à l’adresse.', 'm'); } },
+      if (window.SX_NOEL) { window.SX_NOEL.fireworks(); ach('noel'); } else say('Le mode Noël arrive le 1er décembre. Aperçu : ajoute ?noel=1 à l’adresse.', 'm'); } },
     compte: { d: 'mon compte', f: () => nav('/compte/', 'Direction ton compte…') },
     faq: { d: 'les questions', f: () => { go('#faq'); say('Les réponses sont en bas.', 'm'); } },
     inoxtag: { d: 'la question qui revient', f: () => { ach('inoxtag'); shake(); say('Erreur 404 : Inoxtag introuvable. Tu cherches Siroxtag. Avec un S. Et un R.', 'e'); } }
@@ -504,8 +504,10 @@
   if (document.querySelector('[data-arena]')) ach('perdu');
 
   window.SX = { hunt, toast, confettis, shake, ach, H };
-  // Noël : du 15 au 26 décembre, ou en aperçu avec ?noel=1 (gardé pour la visite)
+  // Noël : du 1er au 26 décembre, ou en aperçu avec ?noel=1 (gardé pour la visite)
   try { if (/[?&]noel=1/.test(location.search)) sessionStorage.setItem('sx-noel-preview', '1'); if (/[?&]noel=0/.test(location.search)) sessionStorage.removeItem('sx-noel-preview'); } catch (e) {}
-  const nd = new Date(), noelOn = (nd.getMonth() === 11 && nd.getDate() >= 15 && nd.getDate() <= 26) || (() => { try { return sessionStorage.getItem('sx-noel-preview') === '1'; } catch (e) { return false; } })();
+  const nd = new Date(), noelOn = (nd.getMonth() === 11 && nd.getDate() >= 1 && nd.getDate() <= 26) || (() => { try { return sessionStorage.getItem('sx-noel-preview') === '1'; } catch (e) { return false; } })();
   if (noelOn && !document.querySelector('script[data-noel]')) { const ns = document.createElement('script'); ns.src = '/assets/js/noel.js'; ns.dataset.noel = '1'; document.head.appendChild(ns); }
+  // les autres fêtes (Halloween, Nouvel An, Saint-Valentin, Pâques, été) et les décors de Noël
+  if (!/^\/(studio|compte|m13|perso)(\/|$)/.test(location.pathname) && !document.querySelector('script[data-seasons]')) { const ss = document.createElement('script'); ss.src = '/assets/js/seasons.js'; ss.dataset.seasons = '1'; document.head.appendChild(ss); }
 })();

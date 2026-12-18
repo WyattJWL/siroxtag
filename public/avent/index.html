@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calendrier de l’avent — Siroxtag</title>
+<meta name="description" content="24 portes, 24 cadeaux cachés dans le site de Siroxtag : articles de la Siroxtagpédia, pages secrètes, commandes du terminal. Une porte s’ouvre chaque jour jusqu’à Noël.">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="canonical" href="https://www.siroxtag.fr/avent/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Siroxtag">
+<meta property="og:title" content="Calendrier de l’avent — Siroxtag">
+<meta property="og:description" content="24 portes, 24 cadeaux cachés dans le site. Une porte par jour jusqu’à Noël.">
+<meta property="og:url" content="https://www.siroxtag.fr/avent/"><meta property="og:image" content="https://www.siroxtag.fr/assets/img/og.jpg"><meta property="og:locale" content="fr_FR">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Siroxtag","item":"https://www.siroxtag.fr/"},{"@type":"ListItem","position":2,"name":"Calendrier de l’avent","item":"https://www.siroxtag.fr/avent/"}]}</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+:root{--red:#DC2626;--grn:#16A34A;--gold:#FACC15}
+.av{min-height:100svh;padding:calc(var(--head) + 56px) var(--pad) 140px;position:relative;overflow:hidden;background:radial-gradient(1200px 700px at 15% -10%,rgba(220,38,38,.18),transparent 60%),radial-gradient(1000px 700px at 100% 10%,rgba(22,163,74,.16),transparent 60%),var(--k)}
+.av h1{font-weight:900;font-stretch:78%;font-size:clamp(64px,13vw,210px);letter-spacing:-.05em;line-height:.86;margin:10px 0 22px}
+.av h1 .it{color:var(--red);font-size:1.04em}
+.av .lead{max-width:34em;color:rgba(242,241,236,.72)}
+.av-bar{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin:34px 0 46px}
+.av-prog{flex:1;min-width:200px;height:6px;background:rgba(242,241,236,.14);border-radius:6px;overflow:hidden}
+.av-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold),var(--grn));transition:width 1.2s var(--ease)}
+.av-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.6vw,22px);perspective:1400px}
+.door{position:relative;aspect-ratio:3/4;border:0;padding:0;background:none;cursor:pointer;transform-style:preserve-3d;font:inherit;color:inherit;opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .9s var(--ease);transition-delay:calc(var(--i)*35ms)}
+.in .door{opacity:1;transform:none}
+.door .face,.door .back{position:absolute;inset:0;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .9s var(--ease)}
+.door .face{background:linear-gradient(155deg,#B91C1C,#7F1D1D);border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 30px rgba(0,0,0,.35);transform-origin:0 50%}
+.door:nth-child(3n+2) .face{background:linear-gradient(155deg,#15803D,#14532D)}
+.door:nth-child(3n) .face{background:linear-gradient(155deg,#1D4ED8,#1E3A8A)}
+.door .face::before{content:"";position:absolute;inset:8px;border:1px dashed rgba(255,255,255,.3);border-radius:5px}
+.door .n{font-weight:900;font-stretch:80%;font-size:clamp(34px,5.4vw,84px);letter-spacing:-.04em;line-height:1;color:#fff}
+.door .s{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.door .back{background:#F2F1EC;color:#0B0B0B;padding:12px;text-align:center;border:1px solid rgba(0,0,0,.1);transform:rotateY(180deg)}
+.door .back .n{color:var(--red);font-size:clamp(22px,2.6vw,38px)}
+.door .back b{font-weight:800;font-stretch:85%;font-size:clamp(12px,1.35vw,19px);line-height:1.1;letter-spacing:-.02em}
+.door.open .face{transform:rotateY(-160deg)}
+.door.open .back{transform:rotateY(0)}
+.door.lock{cursor:not-allowed}.door.lock .face{filter:saturate(.45) brightness(.7)}
+.door.today .face{box-shadow:0 0 0 2px var(--gold),0 0 36px rgba(250,204,21,.55);animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 2px var(--gold),0 0 12px rgba(250,204,21,.25)}}
+.door.shake{animation:shk .45s}
+@keyframes shk{20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.door:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.gift{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.gift.on{display:flex;animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0}}
+.gift-card{position:relative;width:min(560px,100%);background:var(--w);color:var(--k);border-radius:10px;padding:clamp(26px,4vw,44px);box-shadow:0 40px 100px rgba(0,0,0,.6);animation:pop .6s var(--ease)}
+@keyframes pop{from{transform:translateY(40px) scale(.9);opacity:0}}
+.gift-card .lab{color:var(--red)}
+.gift-card h2{font-weight:900;font-stretch:80%;font-size:clamp(34px,5vw,56px);letter-spacing:-.04em;line-height:.95;margin:10px 0 14px}
+.gift-card p{font-size:clamp(16px,1.3vw,19px);line-height:1.5;margin:0 0 22px;color:rgba(11,11,11,.78)}
+.gift-card .btn{background:var(--k);color:#fff;border-color:var(--k)}
+.gift-card .btn:hover{background:var(--red);border-color:var(--red)}
+.gift-x{position:absolute;right:14px;top:12px;border:0;background:none;font-size:30px;line-height:1;cursor:pointer;color:var(--k);opacity:.6}
+.gift-x:hover{opacity:1}
+.av-note{margin-top:46px;font-family:var(--mono);font-size:12.5px;letter-spacing:.06em;color:rgba(242,241,236,.55);max-width:60em;line-height:1.6}
+@media (max-width:760px){.av-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.door.today .face{animation:none}.door,.door .face,.door .back{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="prog" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="../" aria-label="Siroxtag, accueil"><span class="bl">Siroxtag</span><span class="dot" aria-hidden="true"></span></a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="../#videos">Vidéos</a><a href="../#projets">Projets</a><a href="../Linear/">Linear.</a><a href="../veloria/">Veloria</a><a href="../#contact">Contact</a>
+  </nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer">Menu</button>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <a href="../#videos">Vidéos</a><a href="../#projets">Projets</a><a href="../Linear/">Linear.</a><a href="../veloria/">Veloria</a><a href="../#contact">Contact</a>
+</div>
+
+<main id="main" class="av dark">
+  <p class="lab">Décembre · une porte par jour</p>
+  <h1>L’<span class="it">avent</span>.</h1>
+  <p class="lead" id="intro">24 portes, 24 cadeaux cachés dans le site : des articles de la Siroxtagpédia, des pages secrètes, des commandes du terminal. Une porte s’ouvre chaque jour, jusqu’à Noël.</p>
+  <div class="av-bar">
+    <span class="lab" id="count">—</span>
+    <div class="av-prog" aria-hidden="true"><i id="bar"></i></div>
+    <button class="btn ghost" type="button" id="reset" style="height:44px">Tout refermer</button>
+  </div>
+  <div class="av-grid" id="grid" role="list"></div>
+  <p class="av-note">Les portes que tu ouvres sont retenues dans ton navigateur (clé sx-avent) : rien n’est envoyé, rien n’est suivi. Une porte reste verrouillée tant que sa date n’est pas arrivée, et tout reste ouvert après Noël.</p>
+</main>
+
+<div class="gift" id="gift" role="dialog" aria-modal="true" aria-labelledby="g-t" aria-hidden="true">
+  <div class="gift-card">
+    <button class="gift-x" type="button" id="g-x" aria-label="Fermer">×</button>
+    <p class="lab" id="g-d">Jour 1</p>
+    <h2 id="g-t">Cadeau</h2>
+    <p id="g-p"></p>
+    <a class="btn" id="g-a" href="#" style="display:none">Ouvrir <span class="ar">→</span></a>
+  </div>
+</div>
+
+<footer class="foot dark">
+  <p class="foot-big" aria-hidden="true">Avent</p>
+  <div class="foot-row">
+    <p class="lab fg" style="margin:0">© 2026 Siroxtag</p>
+    <nav class="foot-links" aria-label="Informations légales"><a href="../">Accueil</a><a href="../wiki/">Siroxtagpédia</a><a href="../mentions-legales/">Mentions légales</a><button type="button" data-cookies>Gérer les cookies</button></nav>
+  </div>
+</footer>
+
+<div class="cc" role="dialog" aria-labelledby="cc-t" aria-describedby="cc-d" aria-hidden="true">
+  <p class="lab" id="cc-t">Cookies</p>
+  <p id="cc-d">Pas de pub ni de mesure d’audience ici. Aucun cookie n’est déposé sur cette page.</p>
+  <div class="cc-actions"><button type="button" data-cc="refuse">Refuser</button><button type="button" data-cc="accept">Accepter</button></div>
+  <p><a href="../mentions-legales/#cookies">En savoir plus</a></p>
+</div>
+
+<script src="/assets/js/avent-data.js"></script>
+<script>
+(function(){
+  /* les 24 cadeaux : chacun mène à un vrai coin du site */
+  var D=window.SX_AVENT_DAYS||{},G=[];for(var k=1;k<=24;k++)G.push(D[k]||['Bientôt','Cette porte arrive.',null]);
+  var grid=document.getElementById('grid'),gift=document.getElementById('gift'),KEY='sx-avent';
+  var now=new Date(),prev=(location.search.match(/jour=(\d+)/)||[])[1];
+  var unlocked=prev?Math.min(24,+prev):(now.getMonth()===11?Math.min(24,now.getDate()):(now.getMonth()===0&&now.getDate()<=6?24:0));
+  var today=!prev&&now.getMonth()===11&&now.getDate()<=24?now.getDate():0;
+  function load(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){return[]}}
+  function save(a){try{localStorage.setItem(KEY,JSON.stringify(a))}catch(e){}}
+  var opened=load();
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  G.forEach(function(g,i){
+    var d=i+1,b=document.createElement('button');
+    b.type='button';b.className='door';b.style.setProperty('--i',i);b.setAttribute('role','listitem');
+    b.innerHTML='<span class="face"><span class="n">'+d+'</span><span class="s">Décembre</span></span><span class="back"><span class="lab n">'+d+'</span><b>'+esc(g[0])+'</b></span>';
+    if(d>unlocked)b.classList.add('lock');
+    if(d===today)b.classList.add('today');
+    if(opened.indexOf(d)>-1)b.classList.add('open');
+    b.setAttribute('aria-label','Porte '+d+(d>unlocked?', verrouillée':''));
+    b.addEventListener('click',function(){
+      if(d>unlocked){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+        document.getElementById('count').textContent='Patience : la porte '+d+' s’ouvre le '+d+' décembre.';return}
+      if(opened.indexOf(d)<0){opened.push(d);save(opened);b.classList.add('open');upd()}
+      show(d);
+    });
+    grid.appendChild(b);
+  });
+  function show(d){
+    var g=G[d-1];
+    document.getElementById('g-d').textContent='Porte '+d+' · '+(d===24?'24 décembre':d+' décembre');
+    document.getElementById('g-t').textContent=g[0];
+    document.getElementById('g-p').textContent=g[1];
+    var a=document.getElementById('g-a');
+    if(g[2]){a.style.display='';a.href=g[2];a.firstChild.nodeValue=g[3]+' '}else a.style.display='none';
+    gift.classList.add('on');gift.setAttribute('aria-hidden','false');document.getElementById('g-x').focus();
+  }
+  function hide(){gift.classList.remove('on');gift.setAttribute('aria-hidden','true')}
+  document.getElementById('g-x').addEventListener('click',hide);
+  gift.addEventListener('click',function(e){if(e.target===gift)hide()});
+  addEventListener('keydown',function(e){if(e.key==='Escape')hide()});
+  document.getElementById('reset').addEventListener('click',function(){opened=[];save(opened);[].forEach.call(grid.children,function(c){c.classList.remove('open')});upd()});
+  function upd(){
+    var n=opened.length;
+    document.getElementById('bar').style.width=(n/24*100)+'%';
+    var c=document.getElementById('count');
+    if(!unlocked){var y=now.getFullYear(),t=new Date(y,11,1);if(t<now)t=new Date(y+1,11,1);c.textContent='Ouverture dans '+Math.ceil((t-now)/864e5)+' jours'}
+    else c.textContent=n+' / 24 portes ouvertes'+(today?' · porte du jour : '+today:'');
+  }
+  upd();
+  requestAnimationFrame(function(){document.getElementById('grid').classList.add('in')});
+  document.getElementById('grid').parentNode.classList.add('in');
+})();
+</script>
+<script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/term.js" data-site="siroxtag" defer></script>
+</body>
+</html>
