@@ -1,8 +1,8 @@
 /* Siroxtag — saisons et fêtes
    Décors 100 % SVG, aucune ressource externe, aucun traceur.
-   Noël, Nouvel An, Saint-Valentin, Pâques, été, Halloween : accessoire sur le logo, décors posés sur les
+   Noël, Nouvel An, Saint-Valentin, Pâques, fête de la musique, été, rentrée, Halloween, Black Friday : accessoire sur le logo, décors posés sur les
    conteneurs (sapins, bonhommes de neige, citrouilles…), particules qui tombent et décompte en bas de l’écran.
-   Aperçu : ?season=noel | nouvelan | valentin | paques | ete | halloween   ·   ?season=off pour couper.
+   Aperçu : ?season=noel | nouvelan | valentin | paques | musique | ete | rentree | halloween | blackfriday   ·   ?season=off pour couper.
    Noël : neige, bonnet, compte à rebours et calendrier restent dans noel.js. Choix « Couper les décors » retenu dans ce navigateur (clé sx-season-off). */
 (() => {
   'use strict';
@@ -26,7 +26,11 @@
     if (t >= at(12, 27) || t < at(1, 6)) { const ny = t >= at(12, 27) ? y + 1 : y; return { id: 'nouvelan', target: +new Date(ny, 0, 1), label: 'Nouvel An', year: ny }; }
     if (t >= at(2, 6) && t < at(2, 15)) return { id: 'valentin', target: at(2, 14), label: 'Saint-Valentin' };
     const e = +easter(y); if (t >= e - 12 * DAY && t < e + 2 * DAY) return { id: 'paques', target: e, label: 'Pâques' };
-    if (t >= at(6, 21) && t < at(9, 1)) return { id: 'ete', target: null, label: 'L’été' };
+    if (t >= at(6, 14) && t < at(6, 23)) return { id: 'musique', target: at(6, 21), label: 'Fête de la musique' };
+    if (t >= at(6, 23) && t < at(8, 25)) return { id: 'ete', target: null, label: 'L’été' };
+    if (t >= at(8, 25) && t < at(9, 11)) return { id: 'rentree', target: at(9, 1), label: 'La rentrée' };
+    const th = (() => { const d = new Date(y, 10, 1); d.setDate(1 + ((4 - d.getDay() + 7) % 7) + 21); return d; })(), bf = +new Date(y, 10, th.getDate() + 1);   // Thanksgiving = 4e jeudi de novembre
+    if (t >= bf - 5 * DAY && t < Math.min(bf + 4 * DAY, at(12, 1))) return { id: 'blackfriday', target: bf, label: 'Black Friday' };
     if (t >= at(10, 15) && t < at(11, 2)) return { id: 'halloween', target: at(10, 31), label: 'Halloween' };
     return null;
   }
@@ -37,9 +41,9 @@
   if (qs === 'off' || (!qs && store.get('sx-season-off') === '1')) return;
   const NOW = new Date();
   if (qs) {
-    const m = { noel: 'noel', nouvelan: 'nouvelan', valentin: 'valentin', paques: 'paques', ete: 'ete', halloween: 'halloween' }[qs];
+    const m = { noel: 'noel', nouvelan: 'nouvelan', valentin: 'valentin', paques: 'paques', ete: 'ete', halloween: 'halloween', musique: 'musique', rentree: 'rentree', blackfriday: 'blackfriday' }[qs];
     const base = pick(NOW) || {};
-    S = m ? { id: m, label: { noel: 'Noël', nouvelan: 'Nouvel An', valentin: 'Saint-Valentin', paques: 'Pâques', ete: 'L’été', halloween: 'Halloween' }[m], target: +NOW + 6.6 * DAY, year: NOW.getFullYear() + 1, link: m === 'noel' ? '/avent/' : null } : null;
+    S = m ? { id: m, label: { noel: 'Noël', nouvelan: 'Nouvel An', valentin: 'Saint-Valentin', paques: 'Pâques', ete: 'L’été', halloween: 'Halloween', musique: 'Fête de la musique', rentree: 'La rentrée', blackfriday: 'Black Friday' }[m], target: +NOW + 6.6 * DAY, year: NOW.getFullYear() + 1, link: m === 'noel' ? '/avent/' : null } : null;
     if (!S) S = base.id ? base : null;
   } else S = pick(NOW);
   if (!S) return;
@@ -74,6 +78,18 @@
       svg('0 0 80 100', `<ellipse cx="40" cy="60" rx="29" ry="37" fill="#C4B5FD"/><path d="M11 52q7-8 14 0t14 0 14 0 14 0v12q-7 8-14 0t-14 0-14 0-14 0z" fill="#FDE68A"/><circle cx="26" cy="34" r="4" fill="#F9A8D4"/><circle cx="52" cy="30" r="4" fill="#86EFAC"/><circle cx="40" cy="80" r="4" fill="#F9A8D4"/><circle cx="22" cy="80" r="3" fill="#86EFAC"/><circle cx="58" cy="78" r="3" fill="#86EFAC"/>`, 'sx-float'),
       svg('0 0 80 100', `<path d="M40 98V56" stroke="#15803D" stroke-width="4" stroke-linecap="round"/><path d="M40 92c-12-3-17-12-17-22 11 2 17 10 17 22zM40 88c10-3 15-11 15-20-10 2-15 9-15 20z" fill="#22C55E"/><path d="M22 24c0 18 8 34 18 34s18-16 18-34c-6 4-12 0-18-8-6 8-12 12-18 8z" fill="#FB7185"/><path d="M40 16c-4 10-4 26 0 42 4-16 4-32 0-42z" fill="#F43F5E"/>`)
     ],
+    musique: [
+      svg('0 0 80 100', `<ellipse cx="26" cy="82" rx="15" ry="11" fill="#8B5CF6" transform="rotate(-18 26 82)"/><path d="M38 78V14l34 10v14L47 30v52" fill="none" stroke="#6D28D9" stroke-width="5" stroke-linejoin="round"/><path d="M38 14l34 10v14L38 28z" fill="#3B82F6"/>`, 'sx-float'),
+      svg('0 0 80 100', `<circle cx="40" cy="58" r="36" fill="#111827"/><circle cx="40" cy="58" r="30" fill="none" stroke="#374151" stroke-width="1.5"/><circle cx="40" cy="58" r="23" fill="none" stroke="#374151" stroke-width="1.5"/><circle cx="40" cy="58" r="12" fill="#EC4899"/><circle cx="40" cy="58" r="3" fill="#111827"/><path d="M18 36a30 30 0 0 1 20-10" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".35"/>`, 'sx-spin')
+    ],
+    rentree: [
+      svg('0 0 80 100', `<polygon points="28,6 52,6 52,70 40,88 28,70" fill="#FACC15"/><polygon points="28,70 52,70 40,88" fill="#FCD9B6"/><polygon points="36,80 44,80 40,88" fill="#374151"/><rect x="28" y="6" width="24" height="9" fill="#EC4899"/><rect x="28" y="15" width="24" height="5" fill="#9CA3AF"/><path d="M34 20v50M40 20v66M46 20v50" stroke="#EAB308" stroke-width="1.2"/>`),
+      svg('0 0 80 100', `<rect x="10" y="46" width="60" height="46" rx="6" fill="#2563EB"/><path d="M10 52c0-14 12-24 30-24s30 10 30 24z" fill="#1D4ED8"/><rect x="26" y="64" width="28" height="22" rx="4" fill="#3B82F6"/><path d="M28 64v-6a12 12 0 0 1 24 0v6" fill="none" stroke="#1E3A8A" stroke-width="3"/><rect x="34" y="72" width="12" height="4" rx="2" fill="#FACC15"/><path d="M30 28c0-8 4-14 10-14s10 6 10 14" fill="none" stroke="#1E3A8A" stroke-width="4" stroke-linecap="round"/>`)
+    ],
+    blackfriday: [
+      svg('0 0 80 100', `<path d="M14 30 40 6l26 24v62H14z" fill="#FACC15"/><circle cx="40" cy="22" r="5" fill="#111827"/><path d="M40 18c-12-8-20-2-18 6" fill="none" stroke="#111827" stroke-width="2"/><text x="40" y="62" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="900" font-size="22" fill="#111827">-50</text><text x="40" y="82" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="900" font-size="16" fill="#111827">%</text>`, 'sx-float'),
+      svg('0 0 80 100', `<path d="M12 36h56l-5 58H17z" fill="#111827" stroke="#FACC15" stroke-width="2"/><path d="M28 40V28a12 12 0 0 1 24 0v12" fill="none" stroke="#FACC15" stroke-width="3.5" stroke-linecap="round"/><text x="40" y="76" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="900" font-size="18" fill="#FACC15">BLACK</text>`)
+    ],
     ete: [
       svg('0 0 80 100', `<path d="M40 98C38 78 40 56 46 34" fill="none" stroke="#92400E" stroke-width="6" stroke-linecap="round"/><path d="M46 34C34 22 18 24 8 36c14-6 26-4 38-2zM46 34C38 18 26 10 12 12c14 4 24 12 34 22zM46 34c4-16 16-24 30-24-12 6-22 14-30 24zM46 34c14-10 26-8 32 4-10-6-20-6-32-4zM46 34c8 8 14 18 14 30-6-12-10-20-14-30z" fill="#16A34A"/><circle cx="46" cy="36" r="3" fill="#78350F"/>`),
       svg('0 0 80 100', `<path d="M40 98V32" stroke="#78350F" stroke-width="3" stroke-linecap="round"/><path d="M6 36C10 16 26 6 40 6s30 10 34 30z" fill="#EF4444"/><path d="M40 6c-6 8-8 20-8 30h8zM40 6c6 8 8 20 8 30h-8zM6 36c8-6 16-6 26 0 8-6 18-6 26 0 6-3 10-3 16 0" fill="#fff"/><path d="M40 6c-6 8-8 20-8 30M40 6c6 8 8 20 8 30" fill="none" stroke="#EF4444" stroke-width="1"/>`)
@@ -86,6 +102,9 @@
     nouvelan: svg('0 0 60 56', `<polygon points="30,6 46,46 14,46" fill="#8B5CF6"/><path d="M22 34l8-8 12 12M18 44l16-18" stroke="#FACC15" stroke-width="3" fill="none"/><circle cx="30" cy="6" r="5.5" fill="#FACC15"/><rect x="12" y="44" width="36" height="5" rx="2.5" fill="#3B82F6"/>`, 'sx-hat'),
     valentin: svg('0 0 60 50', `<path d="M30 44C10 32 6 18 14 10c7-6 14-1 16 6 2-7 9-12 16-6 8 8 4 22-16 34z" fill="#F43F5E"/><path d="M6 40 54 14" stroke="#7C2D12" stroke-width="2.5"/><polygon points="54,14 46,13 50,20" fill="#7C2D12"/>`, 'sx-hat'),
     paques: svg('0 0 60 56', `<path d="M18 46C8 30 10 8 20 6c8-1 8 22 6 40zM42 46c10-16 8-38-2-40-8-1-8 22-6 40z" fill="#fff" stroke="#E5E7EB" stroke-width="1.5"/><path d="M20 38c-3-12-2-24 1-28M40 38c3-12 2-24-1-28" fill="none" stroke="#F9A8D4" stroke-width="4" stroke-linecap="round"/>`, 'sx-hat'),
+    musique: svg('0 0 60 50', `<path d="M8 34V26a22 22 0 0 1 44 0v8" fill="none" stroke="#1F2937" stroke-width="5" stroke-linecap="round"/><rect x="2" y="28" width="12" height="18" rx="5" fill="#8B5CF6"/><rect x="46" y="28" width="12" height="18" rx="5" fill="#3B82F6"/>`, 'sx-hat'),
+    rentree: svg('0 0 60 50', `<polygon points="30,6 58,20 30,34 2,20" fill="#1F2937"/><path d="M14 27v10c0 5 7 9 16 9s16-4 16-9V27l-16 8z" fill="#374151"/><path d="M54 22v14" stroke="#FACC15" stroke-width="2"/><circle cx="54" cy="38" r="3.2" fill="#FACC15"/>`, 'sx-hat'),
+    blackfriday: svg('0 0 60 50', `<path d="M6 14 20 2h32v40H20z" fill="#FACC15"/><circle cx="16" cy="12" r="3" fill="#111827"/><text x="36" y="26" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="900" font-size="14" fill="#111827">-50</text><text x="36" y="39" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="900" font-size="10" fill="#111827">%</text>`, 'sx-hat'),
     ete: svg('0 0 60 30', `<path d="M4 6h52v6c0 8-6 12-14 12s-10-6-12-6-4 6-12 6S4 20 4 12z" fill="#111827"/><path d="M4 8 0 4M56 8l4-4" stroke="#111827" stroke-width="3" stroke-linecap="round"/><path d="M10 9l10 8M36 9l10 8" stroke="#fff" stroke-width="1.5" opacity=".5"/>`, 'sx-hat sx-glasses')
   };
 
@@ -95,6 +114,9 @@
     if (id === 'noel') { let d = `M0 16V9`; for (let i = 0; i < n; i++) { const x = i * step, h = 4 + rnd() * 6; d += `q${step / 4} ${-h} ${step / 2} 0t${step / 2} 0`; } d += `V16z`; return svg(`0 0 ${w} 16`, `<path d="${d}" fill="#fff" opacity=".96"/><path d="${d}" fill="none" stroke="#BFD7F2" stroke-width="1"/>`, 'sx-cap'); }
     if (id === 'nouvelan') { let b = '', y0 = 4; const cols = ['#F43F5E', '#FACC15', '#3B82F6', '#22C55E', '#A855F7']; for (let i = 0; i < n; i++) { const x = (i + .5) * step; b += `<circle cx="${x}" cy="${y0 + 8}" r="3.4" fill="${cols[i % 5]}" class="sx-bulb" style="animation-delay:${(i % 5) * 0.35}s"/>`; } return svg(`0 0 ${w} 18`, `<path d="M0 3Q${w / 4} 12 ${w / 2} 3T${w} 3" fill="none" stroke="#374151" stroke-width="1.5"/>${b}`, 'sx-cap sx-garland'); }
     if (id === 'valentin') { let b = ''; for (let i = 0; i < n; i++) { const x = (i + .5) * step; b += `<path d="M${x} 20c-7-4-9-9-6-12 3-2 5 0 6 2 1-2 3-4 6-2 3 3 1 8-6 12z" fill="${i % 2 ? '#F43F5E' : '#FB7185'}"/>`; } return svg(`0 0 ${w} 22`, `<path d="M0 2Q${w / 4} 9 ${w / 2} 2T${w} 2" fill="none" stroke="#9CA3AF" stroke-width="1.2"/>${b}`, 'sx-cap'); }
+    if (id === 'musique') { let b = ''; const m = Math.round(w / 9); for (let i = 0; i < m; i++) b += `<rect x="${i * (w / m) + 1}" y="0" width="${Math.max(3, w / m - 3)}" height="16" rx="1.5" fill="${i % 2 ? '#8B5CF6' : '#3B82F6'}" class="sx-eq" style="animation-delay:${(i * 0.13 % 1.2).toFixed(2)}s"/>`; return svg(`0 0 ${w} 16`, b, 'sx-cap sx-eqs'); }
+    if (id === 'rentree') { let t = ''; for (let x = 0; x <= w; x += 12) t += `<path d="M${x} 16v${x % 60 === 0 ? 11 : 6}" stroke="#1F2937" stroke-width="1.2"/>`; return svg(`0 0 ${w} 28`, `<rect x="0" y="12" width="${w}" height="5" rx="1" fill="#FACC15" stroke="#CA8A04" stroke-width=".8"/>${t.replace(/M(\d+) 16/g, 'M$1 17')}`, 'sx-cap'); }
+    if (id === 'blackfriday') { let t = ''; for (let x = -16; x < w + 16; x += 24) t += `<polygon points="${x},0 ${x + 12},0 ${x + 4},12 ${x - 8},12" fill="#111827"/>`; return svg(`0 0 ${w} 12`, `<rect width="${w}" height="12" fill="#FACC15"/>${t}`, 'sx-cap'); }
     if (id === 'paques' || id === 'ete') { const c = id === 'paques' ? ['#22C55E', '#16A34A'] : ['#FCD34D', '#F59E0B']; let a = '', bb = ''; for (let i = 0; i < n * 2; i++) { const x = (i + .5) * (w / (n * 2)), h = 6 + rnd() * 8; a += id === 'paques' ? `<path d="M${x - 5} 16Q${x} ${14 - h * 1.5} ${x + 5} 16z" fill="${c[i % 2]}"/>` : `<path d="M${x - step / 2} 16q${step / 2} ${-h} ${step} 0z" fill="${c[i % 2]}"/>`; } return svg(`0 0 ${w} 16`, a, 'sx-cap'); }
     return '';
   }
@@ -111,6 +133,8 @@
 @keyframes sxpop{from{transform:translateY(40px) scale(.6) rotate(var(--r,0deg));opacity:0}to{opacity:1}}
 .sx-twinkle circle{animation:sxtw 2.4s ease-in-out infinite}.sx-twinkle circle:nth-of-type(2n){animation-delay:.8s}.sx-twinkle circle:nth-of-type(3n){animation-delay:1.5s}
 @keyframes sxtw{50%{opacity:.35}}
+.sx-eq{transform-box:fill-box;transform-origin:50% 100%;animation:sxeq 1.1s ease-in-out infinite}@keyframes sxeq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.sx-spin svg,svg.sx-spin{animation:sxspin 6s linear infinite}@keyframes sxspin{to{transform:rotate(360deg)}}
 .sx-bulb{animation:sxbulb 1.6s ease-in-out infinite}@keyframes sxbulb{50%{opacity:.3}}
 .sx-float{animation:sxfl 4.5s ease-in-out infinite}@keyframes sxfl{50%{transform:translateY(-4px) rotate(2deg)}}
 .sx-glow{animation:sxgl 2.2s ease-in-out infinite}@keyframes sxgl{50%{opacity:.5}}
@@ -176,12 +200,15 @@
     // particules
     if (!reduce && !NOEL_JS) {
       const wrap = D.createElement('div'); wrap.className = 'sx-fall' + (S.id === 'valentin' ? ' up' : ''); wrap.setAttribute('aria-hidden', 'true');
-      const small = innerWidth < 700, N = { noel: small ? 22 : 38, nouvelan: small ? 24 : 42, valentin: small ? 10 : 16, halloween: small ? 4 : 7, paques: small ? 6 : 10, ete: 0 }[S.id] || 0;
+      const small = innerWidth < 700, N = { noel: small ? 22 : 38, nouvelan: small ? 24 : 42, valentin: small ? 10 : 16, halloween: small ? 4 : 7, paques: small ? 6 : 10, musique: small ? 10 : 18, rentree: small ? 10 : 18, blackfriday: small ? 10 : 16, ete: 0 }[S.id] || 0;
       const flake = svg('0 0 10 10', `<g stroke="#A9CDF5" stroke-width="1.4" stroke-linecap="round"><path d="M5 0v10M0 5h10M1.6 1.6l6.8 6.8M8.4 1.6 1.6 8.4"/></g>`);
       const heart = c => svg('0 0 10 10', `<path d="M5 9C1 6 0 3.5 1.6 2c1.4-1.2 2.6-.4 3.4 1 .8-1.4 2-2.2 3.4-1C10 3.5 9 6 5 9z" fill="${c}"/>`);
       const bat = svg('0 0 34 16', `<path d="M17 4c2 0 3 2 3 4l4-5c4 1 8 4 10 8-3-1-5-1-7 1-2-2-4-2-5 0-1 2-3 3-5 3s-4-1-5-3c-1-2-3-2-5 0-2-2-4-2-7-1 2-4 6-7 10-8l4 5c0-2 1-4 3-4z" fill="#8B7BB5" stroke="#1F1B2E" stroke-width="1"/>`);
       const conf = c => svg('0 0 10 10', `<rect x="1" y="2" width="8" height="5" fill="${c}"/>`);
       const egg = c => svg('0 0 10 12', `<ellipse cx="5" cy="6.5" rx="4" ry="5" fill="${c}"/><path d="M1.2 6q1.9-1.6 3.8 0t3.8 0" stroke="#fff" stroke-width=".8" fill="none"/>`);
+      const note = c => svg('0 0 10 14', `<ellipse cx="3" cy="11" rx="3" ry="2.3" fill="${c}"/><path d="M5.6 11V1.5L9.6 3v2L7.4 4.2V11" fill="${c}"/>`);
+      const leaf = c => svg('0 0 10 10', `<path d="M5 0C9 1 10 6 5 10 0 6 1 1 5 0z" fill="${c}"/><path d="M5 1v8" stroke="#7C2D12" stroke-width=".6"/>`);
+      const pct = svg('0 0 12 12', `<text x="6" y="10" text-anchor="middle" font-family="Archivo,Arial,sans-serif" font-weight="900" font-size="11" fill="#FACC15">%</text>`);
       const COL = ['#F43F5E', '#FACC15', '#3B82F6', '#22C55E', '#A855F7', '#fff'];
       for (let i = 0; i < N; i++) {
         const el = D.createElement('div'); let inner, s;
@@ -189,6 +216,9 @@
         if (S.id === 'noel') { inner = flake; s = 6 + Math.random() * 9; }
         else if (S.id === 'valentin') { inner = heart(['#F43F5E', '#FB7185', '#E11D48'][i % 3]); s = 10 + Math.random() * 14; }
         else if (S.id === 'nouvelan') { inner = conf(COL[i % COL.length]); s = 7 + Math.random() * 6; }
+        else if (S.id === 'musique') { inner = note(['#8B5CF6', '#3B82F6', '#EC4899', '#22C55E'][i % 4]); s = 12 + Math.random() * 10; }
+        else if (S.id === 'rentree') { inner = leaf(['#F97316', '#EAB308', '#DC2626', '#92400E'][i % 4]); s = 10 + Math.random() * 10; }
+        else if (S.id === 'blackfriday') { inner = pct; s = 12 + Math.random() * 12; }
         else if (S.id === 'paques') { inner = egg(['#C4B5FD', '#FDE68A', '#F9A8D4', '#86EFAC'][i % 4]); s = 12 + Math.random() * 8; }
         else continue;
         el.className = 'sx-p'; el.style.cssText = `--x:${(Math.random() * 100).toFixed(1)}vw;--s:${s.toFixed(1)}px;--d:${(8 + Math.random() * 10).toFixed(1)}s;--dl:${(-Math.random() * 16).toFixed(1)}s;--sw:${(2 + Math.random() * 3).toFixed(1)}s;--dx:${Math.round(-40 + Math.random() * 80)}px;--o:${(.55 + Math.random() * .4).toFixed(2)}`;
@@ -205,6 +235,9 @@
       nouvelan: svg('0 0 24 24', '<polygon points="12,3 19,21 5,21" fill="#8B5CF6"/><circle cx="12" cy="3.5" r="2.5" fill="#FACC15"/>', 'sx-ic'),
       valentin: svg('0 0 24 24', '<path d="M12 21C3 15 1 9 5 5c3-2 6 0 7 3 1-3 4-5 7-3 4 4 2 10-7 16z" fill="#F43F5E"/>', 'sx-ic'),
       paques: svg('0 0 24 24', '<ellipse cx="12" cy="13" rx="7" ry="9" fill="#C4B5FD"/><path d="M5 12q3.5-3 7 0t7 0" stroke="#FDE68A" stroke-width="2" fill="none"/>', 'sx-ic'),
+      musique: svg('0 0 24 24', '<ellipse cx="8" cy="18" rx="4.5" ry="3.4" fill="#8B5CF6"/><path d="M12 18V4l9 2.6V10l-5-1.5V18" fill="#3B82F6"/>', 'sx-ic'),
+      rentree: svg('0 0 24 24', '<polygon points="12,3 23,9 12,15 1,9" fill="#E5E7EB"/><path d="M6 12v5c0 2 3 4 6 4s6-2 6-4v-5l-6 3z" fill="#9CA3AF"/>', 'sx-ic'),
+      blackfriday: svg('0 0 24 24', '<path d="M3 7 8 2h13v18H8z" fill="#FACC15"/><circle cx="7" cy="7" r="1.4" fill="#111827"/><path d="M12 16l6-7" stroke="#111827" stroke-width="1.8" stroke-linecap="round"/>', 'sx-ic'),
       ete: svg('0 0 24 24', '<circle cx="12" cy="12" r="5" fill="#FBBF24"/><g stroke="#FBBF24" stroke-width="2" stroke-linecap="round"><path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2 2M17.8 17.8l2 2M4.2 19.8l2-2M17.8 6.2l2-2"/></g>', 'sx-ic'),
       halloween: svg('0 0 24 24', '<ellipse cx="12" cy="14" rx="9" ry="8" fill="#F97316"/><rect x="11" y="3" width="2.5" height="4" fill="#4D7C0F"/><polygon points="7,12 10,12 8.5,9.5" fill="#1C1917"/><polygon points="14,12 17,12 15.5,9.5" fill="#1C1917"/>', 'sx-ic')
     }[S.id];
@@ -213,7 +246,7 @@
       const t = Date.now();
       if (S.id === 'ete') return 'Bon été';
       if (S.target && S.target - t > 0) return `${S.label} dans <b>${fmt(S.target - t)}</b>`;
-      return { noel: 'Joyeux Noël', nouvelan: `Bonne année ${S.year || ''}`, valentin: 'Joyeuse Saint-Valentin', paques: 'Joyeuses Pâques', halloween: 'Joyeux Halloween' }[S.id] || '';
+      return { noel: 'Joyeux Noël', nouvelan: `Bonne année ${S.year || ''}`, valentin: 'Joyeuse Saint-Valentin', paques: 'Joyeuses Pâques', halloween: 'Joyeux Halloween', musique: 'Bonne fête de la musique', rentree: 'Bonne rentrée', blackfriday: 'Black Friday : tout est gratuit ici' }[S.id] || '';
     };
     const inner = () => `${ICON}<span>${txt()}</span>`;
     pill.innerHTML = (S.link ? `<a href="${S.link}" title="Ouvrir le calendrier de l’avent">${inner()}</a>` : inner()) + '<button type="button" aria-label="Couper les décors de saison" title="Couper les décors">×</button>';
