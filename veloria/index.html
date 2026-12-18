@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VELORIA RP — Serveur ERLC en whitelist · Siroxtag</title>
+<meta name="description" content="VELORIA RP WL - ERLC : serveur de roleplay sur liste blanche, modéré par SiroxBot. Tickets, sanctions contestables, police vocale. Rejoins le Discord.">
+<meta name="author" content="Siroxtag">
+<meta name="theme-color" content="#0B0B0B">
+<link rel="canonical" href="https://www.siroxtag.fr/veloria/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Siroxtag">
+<meta property="og:title" content="VELORIA RP — Serveur ERLC en whitelist">
+<meta property="og:description" content="Serveur de roleplay ERLC sur liste blanche, modéré par SiroxBot. Rejoins le Discord.">
+<meta property="og:url" content="https://www.siroxtag.fr/veloria/">
+<meta property="og:image" content="https://www.siroxtag.fr/assets/img/og.jpg">
+<meta property="og:locale" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Siroxtag","item":"https://www.siroxtag.fr/"},{"@type":"ListItem","position":2,"name":"VELORIA RP","item":"https://www.siroxtag.fr/veloria/"}]}</script>
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preload" href="../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+<style>
+/* VELORIA : même charte que le site, accent violet et bleu à la place de l'orange */
+:root{--o:#8B5CF6;--v:#8B5CF6;--b:#3B82F6;--grad:linear-gradient(120deg,#8B5CF6 0%,#6366F1 45%,#3B82F6 100%)}
+::selection{background:var(--v);color:#fff}
+.prog{background:var(--grad)}
+.vl-hero{overflow:hidden}
+.vl-hero .floor{background:linear-gradient(90deg,transparent 0 49%,rgba(139,92,246,.35) 49.5% 50.5%,transparent 51%) 0 0/9.09% 100%,linear-gradient(180deg,transparent 0 49%,rgba(59,130,246,.30) 49.5% 50.5%,transparent 51%) 0 0/100% 9.09%}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;z-index:-1;will-change:transform}
+.orb.a{width:46vw;height:46vw;left:-12vw;top:6vh;background:radial-gradient(circle,#8B5CF6,transparent 68%);animation:drift1 16s ease-in-out infinite alternate}
+.orb.b{width:42vw;height:42vw;right:-10vw;top:22vh;background:radial-gradient(circle,#3B82F6,transparent 68%);animation:drift2 19s ease-in-out infinite alternate}
+@keyframes drift1{to{transform:translate3d(14vw,10vh,0) scale(1.25)}}
+@keyframes drift2{to{transform:translate3d(-12vw,-8vh,0) scale(1.15)}}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:sheen 7s linear infinite}
+@keyframes sheen{to{background-position:-200% 0}}
+.hero-title .it{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.btn.vl{border:0;color:#fff;background:var(--grad);background-size:160% 100%;transition:background-position .6s var(--ease),transform .4s var(--ease),box-shadow .4s}
+.btn.vl:hover{background-position:100% 0;transform:translateY(-3px);box-shadow:0 16px 40px rgba(99,102,241,.45)}
+.mq-track b{color:var(--b)}
+.mq-track b::before{content:"/"}
+.mq-track b{font-size:0}.mq-track b::before{font-size:clamp(24px,3vw,44px);font-weight:300}
+.stat .num{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kind::before{background:var(--grad)}
+.kind:hover>*{color:#fff}
+.kind:hover .m{color:#fff}
+.lk:hover .ar{color:var(--b)}
+/* pas à pas : la ligne se dessine au défilement */
+.vl-steps{position:relative;display:grid;gap:0;counter-reset:s;border-top:1px solid var(--line)}
+.vl-step{display:grid;grid-template-columns:90px minmax(0,1fr) minmax(0,1.4fr);gap:24px;align-items:baseline;padding:34px 0;border-bottom:1px solid var(--line);position:relative}
+.vl-step::before{counter-increment:s;content:"0" counter(s);font-family:var(--mono);font-size:14px;letter-spacing:.16em;color:var(--v)}
+.vl-step h3{font-weight:800;font-stretch:85%;font-size:clamp(26px,3vw,48px);letter-spacing:-.035em;line-height:1;margin:0}
+.vl-step::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:0 50%;transition:transform 1.3s var(--inout)}
+.vl-step.in::after{transform:scaleX(1)}
+/* cartes qui s'inclinent à la souris */
+.vl-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;perspective:1000px}
+.vl-card{position:relative;padding:30px 26px 34px;border:1px solid var(--line);border-radius:6px;background:linear-gradient(160deg,rgba(139,92,246,.10),rgba(59,130,246,.05));transition:transform .5s var(--ease),border-color .4s,box-shadow .5s;transform-style:preserve-3d}
+.vl-card:hover{border-color:rgba(139,92,246,.7);box-shadow:0 24px 60px rgba(79,70,229,.25)}
+.vl-card .lab{color:var(--b)}
+.vl-card h3{font-weight:800;font-stretch:85%;font-size:clamp(24px,2.2vw,34px);letter-spacing:-.03em;line-height:1.02;margin:14px 0 12px}
+.vl-card p{margin:0}
+.vl-cta{position:relative;overflow:hidden;text-align:center}
+.vl-cta .h2{margin:0 auto 26px;max-width:12em}
+.vl-cta .lead{margin:0 auto 38px;text-align:center}
+.vl-cta .orb{opacity:.45}
+@media (max-width:860px){.vl-cards{grid-template-columns:1fr}.vl-step{grid-template-columns:48px 1fr;gap:10px 14px}.vl-step p{grid-column:2}}
+@media (prefers-reduced-motion:reduce){.orb,.grad-text{animation:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<div class="prog" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="brand" href="../" aria-label="Siroxtag, accueil">Siroxtag<span class="dot"></span></a>
+  <nav class="nav" aria-label="Navigation principale">
+    <a href="../#videos">Vidéos</a>
+    <a href="../#projets">Projets</a>
+    <a href="../Linear/">Linear.</a>
+    <a href="./" aria-current="page">Veloria</a>
+    <a href="../#contact">Contact</a>
+  </nav>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer">Menu</button>
+</header>
+<div class="drawer" id="drawer" aria-hidden="true">
+  <a href="../#videos">Vidéos</a>
+  <a href="../#projets">Projets</a>
+  <a href="../Linear/">Linear.</a>
+  <a href="./">Veloria</a>
+  <a href="../#contact">Contact</a>
+</div>
+
+<main id="main">
+
+  <section class="hero dark vl-hero" aria-labelledby="hero-title">
+    <div class="orb a" aria-hidden="true"></div><div class="orb b" aria-hidden="true"></div>
+    <div class="floor" aria-hidden="true"></div>
+    <div class="hero-top intro-fade"><span class="lab">Serveur de roleplay</span><span class="lab">ERLC · Whitelist</span></div>
+    <h1 class="h1 hero-title" id="hero-title" aria-label="Veloria"><span class="rig" aria-hidden="true"><span data-chars>Velo</span><span class="it" data-chars>ria</span></span></h1>
+    <div class="hero-row intro-fade">
+      <p class="lead">VELORIA RP WL - ERLC. Un serveur de roleplay sur liste blanche, avec une modération claire, des sanctions contestables et un staff joignable en direct.</p>
+      <div class="hero-cta">
+        <a class="btn vl" href="https://discord.gg/3BdpuzphSy" target="_blank" rel="noopener">Rejoindre le Discord <span class="ar">↗</span></a>
+        <a class="btn ghost" href="#modération">Comment ça marche <span class="ar">↓</span></a>
+      </div>
+    </div>
+    <div class="hero-foot intro-fade"><span class="lab">discord.gg/3BdpuzphSy</span><span class="lab scroll-hint">Défiler <i></i></span></div>
+  </section>
+
+  <div class="marquee dark" aria-hidden="true">
+    <div class="mq-track">
+      <span>Roleplay</span><b></b><span class="it">whitelist</span><b></b><span>ERLC</span><b></b><span>Tickets</span><b></b><span class="it">équité</span><b></b><span>Contestation</span><b></b>
+      <span>Roleplay</span><b></b><span class="it">whitelist</span><b></b><span>ERLC</span><b></b><span>Tickets</span><b></b><span class="it">équité</span><b></b><span>Contestation</span><b></b>
+    </div>
+  </div>
+
+  <section class="sec dark" id="serveur" aria-labelledby="s-title">
+    <div class="sec-head">
+      <p class="lab">01 — Le serveur</p>
+      <div>
+        <h2 class="h2" id="s-title" data-split>Du roleplay, <span class="it">sérieusement</span> encadré.</h2>
+        <p class="lead m" data-rv style="--d:150ms">VELORIA RP est un serveur communautaire de roleplay basé sur ERLC (Emergency Response: Liberty County). L’accès se fait sur liste blanche : on candidate, le staff étudie, puis on joue.</p>
+      </div>
+    </div>
+    <div class="vl-cards">
+      <article class="vl-card" data-rv><span class="lab">Accès</span><h3>Liste blanche</h3><p class="p m">Une candidature pour entrer. Le but : une communauté qui joue le jeu, pas du trolling.</p></article>
+      <article class="vl-card" data-rv style="--d:120ms"><span class="lab">Communauté</span><h3>Un staff présent</h3><p class="p m">Les questions et les soucis se règlent par ticket, en message privé avec le bot.</p></article>
+      <article class="vl-card" data-rv style="--d:240ms"><span class="lab">Ambiance</span><h3>Respect d’abord</h3><p class="p m">Insultes, menaces et harcèlement sont sanctionnés, pour tout le monde, staff compris.</p></article>
+    </div>
+  </section>
+
+  <section class="sec light" id="modération" aria-labelledby="m-title">
+    <div class="sec-head">
+      <p class="lab">02 — Modération</p>
+      <div>
+        <h2 class="h2" id="m-title" data-split>Une sanction, <span class="it">ça s’explique</span>.</h2>
+        <p class="lead m" data-rv style="--d:150ms">La modération est assistée par SiroxBot, un bot que Siroxtag développe. Il propose, le staff décide, et toi tu peux toujours répondre.</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat" data-rv><span class="num" data-count="3">3</span><span class="lab">avertissements = 1 sanction</span></div>
+      <div class="stat" data-rv style="--d:120ms"><span class="num" data-count="48" data-suf=" h">48 h</span><span class="lab">pour contester</span></div>
+      <div class="stat" data-rv style="--d:240ms"><span class="num" data-count="12" data-suf=" mois">12 mois</span><span class="lab">puis les compteurs repartent</span></div>
+    </div>
+    <div class="vl-steps" style="margin-top:clamp(50px,7vw,110px)">
+      <div class="vl-step" data-rv><h3>Tu es prévenu</h3><p class="p m">Toute sanction arrive en message privé, avec le motif et le moment exact des faits.</p></div>
+      <div class="vl-step" data-rv><h3>Tu peux contester</h3><p class="p m">Un lien de contestation valable 48 h. Le staff relit et peut annuler ou maintenir la sanction.</p></div>
+      <div class="vl-step" data-rv><h3>Une peine proportionnée</h3><p class="p m">Interdiction d’écrire, interdiction de vocal ou punition écrite : recopier quelques phrases en message privé. Rien de plus lourd sans accord d’un admin.</p></div>
+      <div class="vl-step" data-rv><h3>Le bannissement, c’est l’admin</h3><p class="p m">À 3 sanctions, le bot propose un bannissement ou une exclusion temporaire. Seul un admin valide.</p></div>
+    </div>
+  </section>
+
+  <section class="sec dark" id="outils" aria-labelledby="o-title">
+    <div class="sec-head">
+      <p class="lab">03 — Les outils</p>
+      <div>
+        <h2 class="h2" id="o-title" data-split>Ce que fait le bot <span class="it">pour toi</span>.</h2>
+      </div>
+    </div>
+    <div class="kinds">
+      <div class="kind" data-rv><span class="lab">01</span><h3>Tickets</h3><p class="p m">Écris au bot en message privé ou clique sur le bouton du salon : un membre du staff prend ton ticket.</p><p class="ex">Un ticket à la fois<b>Réponse dans le fil</b></p></div>
+      <div class="kind" data-rv><span class="lab">02</span><h3>Police vocale</h3><p class="p m">Dans les salons surveillés, la voix est transcrite et analysée par IA. Le staff relit chaque verdict.</p><p class="ex">Supprimé après 7 jours<b>Annoncé dans le salon</b></p></div>
+      <div class="kind" data-rv><span class="lab">03</span><h3>Auto-modération</h3><p class="p m">Spam, invitations, insultes et menaces : le message est retiré, la sanction est expliquée.</p><p class="ex">Staff compris<b>Contestable</b></p></div>
+      <div class="kind" data-rv><span class="lab">04</span><h3>Punition écrite</h3><p class="p m">Au lieu d’un ban, recopier de 1 à 15 phrases en message privé. À la dernière, tu es libéré.</p><p class="ex">Phrases toutes différentes<b>Pas de copier-coller</b></p></div>
+      <div class="kind" data-rv><span class="lab">05</span><h3>Assistant</h3><p class="p m">Mentionne le bot pour une question sur le serveur : il répond, et défend le staff contre les manipulations.</p><p class="ex">Réponse en quelques secondes<b>Un seul à la fois</b></p></div>
+    </div>
+  </section>
+
+  <section class="sec dark vl-cta" id="rejoindre" aria-labelledby="r-title">
+    <div class="orb a" aria-hidden="true"></div><div class="orb b" aria-hidden="true"></div>
+    <p class="lab" data-rv>04 — Rejoindre</p>
+    <h2 class="h2" id="r-title" data-split>Prêt à <span class="it grad-text">jouer</span>&nbsp;?</h2>
+    <p class="lead m" data-rv>Rejoins le Discord, lis le règlement, puis dépose ta candidature.</p>
+    <p data-rv><a class="btn vl" href="https://discord.gg/3BdpuzphSy" target="_blank" rel="noopener">discord.gg/3BdpuzphSy <span class="ar">↗</span></a></p>
+  </section>
+
+  <section class="sec light faq-sec" id="faq" aria-labelledby="f-title">
+    <div class="sec-head">
+      <p class="lab">Questions fréquentes</p>
+      <div><h2 class="h2" id="f-title" data-split>Tu te <span class="it">demandes</span>&nbsp;?</h2></div>
+    </div>
+    <div class="faq">
+      <details data-rv><summary>C’est quoi ERLC ?</summary><div class="ans"><p>ERLC, pour Emergency Response: Liberty County, est un jeu Roblox de roleplay d’urgence : police, pompiers, civils. VELORIA RP organise ce roleplay sur son serveur.</p></div></details>
+      <details data-rv><summary>Que veut dire « WL » ?</summary><div class="ans"><p>Whitelist, ou liste blanche : il faut candidater et être accepté par le staff pour jouer sur le serveur.</p></div></details>
+      <details data-rv><summary>Comment contacter le staff ?</summary><div class="ans"><p>Sur le Discord, écris un message privé au bot ou clique sur le bouton « Ouvrir un ticket » du salon prévu. Un seul ticket à la fois.</p></div></details>
+      <details data-rv><summary>J’ai reçu une sanction que je trouve injuste.</summary><div class="ans"><p>Utilise le lien de contestation reçu en message privé, dans les 48 heures. Explique ta version en quelques phrases : le staff examine et te répond.</p></div></details>
+      <details data-rv><summary>Les vocaux sont-ils enregistrés ?</summary><div class="ans"><p>Seulement dans les salons surveillés, et le bot l’annonce dans le salon. Enregistrements et transcriptions sont supprimés après 7 jours, et seuls les admins et le staff y accèdent.</p></div></details>
+      <details data-rv><summary>Quel lien avec Siroxtag ?</summary><div class="ans"><p>Siroxtag développe SiroxBot, le bot de modération utilisé sur le serveur. Ce site est celui de Siroxtag. Il n’a aucun lien avec Inoxtag.</p></div></details>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot dark">
+  <p class="foot-big" aria-hidden="true">Veloria</p>
+  <div class="foot-row">
+    <p class="lab fg" style="margin:0">© 2026 Siroxtag</p>
+    <nav class="foot-links" aria-label="Informations légales">
+      <a href="../">Accueil</a>
+      <a href="https://discord.gg/3BdpuzphSy" target="_blank" rel="noopener">Discord</a>
+      <a href="../mentions-legales/">Mentions légales</a>
+      <a href="../mentions-legales/#donnees">Confidentialité</a>
+      <button type="button" data-cookies>Gérer les cookies</button>
+    </nav>
+  </div>
+  <small>VELORIA RP est un serveur communautaire indépendant. ERLC est un jeu de Roblox, marque de Roblox Corporation : ce site n’est affilié ni à Roblox Corporation, ni à Discord Inc. Siroxtag n’a aucun lien avec Inoxtag. <a href="../mentions-legales/#marques">En savoir plus</a></small>
+</footer>
+
+<div class="cc" role="dialog" aria-labelledby="cc-t" aria-describedby="cc-d" aria-hidden="true">
+  <p class="lab" id="cc-t">Cookies</p>
+  <p id="cc-d">Pas de pub ni de mesure d’audience ici. Aucun cookie n’est déposé sur cette page.</p>
+  <div class="cc-actions">
+    <button type="button" data-cc="refuse">Refuser</button>
+    <button type="button" data-cc="accept">Accepter</button>
+  </div>
+  <p><a href="../mentions-legales/#cookies">En savoir plus</a></p>
+</div>
+
+<script>
+/* inclinaison 3D des cartes à la souris (sans effet si mouvement réduit) */
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!matchMedia('(hover:hover)').matches)return;
+  document.querySelectorAll('.vl-card').forEach(function(c){
+    c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='rotateY('+x*10+'deg) rotateX('+(-y*10)+'deg) translateZ(8px)'});
+    c.addEventListener('pointerleave',function(){c.style.transform=''});
+  });
+})();
+</script>
+<script src="../assets/js/site.js" defer></script>
+<script src="../assets/js/term.js" data-site="siroxtag" defer></script>
+</body>
+</html>
